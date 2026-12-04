@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Gérer {{ orchestra.name }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'orchestras:detail' orchestra.id %}" class="d-inline-block mb-3">← Retour à l'orchestre</a>
+<h1 class="h3 mb-4">Gérer « {{ orchestra.name }} »</h1>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        {# ===== Demandes d'adhésion ===== #}
+        <section class="card mb-4" aria-labelledby="requests-title">
+            <div class="card-body">
+                <h2 id="requests-title" class="section-title">Demandes en attente ({{ pending_requests|length }})</h2>
+                {% for join_request in pending_requests %}
+                    <div class="d-flex flex-wrap align-items-center gap-3 py-2">
+                        {% include "_avatar.html" with person=join_request.user size=40 %}
+                        <div class="flex-grow-1">
+                            <a href="{% url 'accounts:profile' join_request.user.id %}" class="fw-semibold">{{ join_request.user.username }}</a>
+                            <div class="small text-body-secondary">
+                                {{ join_request.user.main_instrument }} · {{ join_request.user.get_musical_level_display }}
+                                · {{ join_request.created_at|date:"j M Y" }}
+                            </div>
+                        </div>
+                        {# Un seul formulaire, deux boutons : le bouton cliqué envoie sa "value" #}
+                        <form method="post" action="{% url 'orchestras:answer_request' orchestra.id join_request.id %}" class="d-flex gap-2">
+                            {% csrf_token %}
+                            <button type="submit" name="decision" value="accept" class="btn btn-sm btn-success">Accepter</button>
+                            <button type="submit" name="decision" value="refuse" class="btn btn-sm btn-outline-danger">Refuser</button>
+                        </form>
+                    </div>
+                {% empty %}
+                    <p class="text-body-secondary mb-0">Aucune demande en attente.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        {# ===== Membres ===== #}
+        <section class="card mb-4" aria-labelledby="members-title">
+            <div class="card-body">
+                <h2 id="members-title" class="section-title">Membres ({{ members|length }})</h2>
+                {% for member in members %}
+                    <div class="d-flex align-items-center gap-3 py-2">
+                        {% include "_avatar.html" with person=member.user size=40 %}
+                        <div class="flex-grow-1">
+                            <a href="{% url 'accounts:profile' member.user.id %}" class="fw-semibold">{{ member.user.username }}</a>
+                            <div class="small text-body-secondary">{{ member.user.main_instrument }} · {{ member.get_role_display }}</div>
+                        </div>
+                        {% if member.role != 'admin' %}
+                            <form method="post" action="{% url 'orchestras:remove_member' orchestra.id member.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                        aria-label="Retirer {{ member.user.username }}">Retirer</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <div class="col-lg-6">
+        {# ===== Informations modifiables ===== #}
+        <section class="card mb-4" aria-labelledby="info-title">
+            <div class="card-body">
+                <h2 id="info-title" class="section-title">Informations de l'orchestre</h2>
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% include "orchestras/_orchestra_fields.html" %}
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="card border-danger" aria-labelledby="danger-title">
+            <div class="card-body">
+                <h2 id="danger-title" class="section-title text-danger">Zone de danger</h2>
+                <p class="text-body-secondary">Supprimer l'orchestre efface aussi ses membres, ses demandes et tous les messages du salon.</p>
+                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#delete-modal">
+                    Supprimer l'orchestre
+                </button>
+            </div>
+        </section>
+    </div>
+</div>
+
+{# ===== Fenêtre de confirmation de suppression ===== #}
+<div class="modal fade" id="delete-modal" tabindex="-1" aria-labelledby="delete-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form method="post" action="{% url 'orchestras:delete' orchestra.id %}" class="modal-content">
+            {% csrf_token %}
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="delete-modal-title">Supprimer « {{ orchestra.name }} » ?</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+            <div class="modal-body">Cette action est <strong>définitive</strong>.</div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="submit" class="btn btn-danger">Supprimer définitivement</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

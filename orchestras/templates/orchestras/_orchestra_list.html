@@ -1,0 +1,24 @@
+{% comment %}
+Liste des orchestres trouvés. Affichée dans discover.html, et renvoyée
+seule quand discover.js recharge la liste avec jQuery.
+{% endcomment %}
+<p class="text-body-secondary mb-3">
+    {{ orchestras|length }} orchestre{{ orchestras|length|pluralize }} trouvé{{ orchestras|length|pluralize }}
+</p>
+
+{# Grille responsive : 1 carte par ligne sur téléphone, 2 sur tablette, 3 sur grand écran #}
+{% if orchestras %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+        {% for orchestra in orchestras %}
+            <div class="col">
+                {% include "orchestras/_orchestra_card.html" %}
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card">
+        <div class="card-body text-center py-5 text-body-secondary">
+            Aucun orchestre ne correspond à votre recherche.
+        </div>
+    </div>
+{% endif %}

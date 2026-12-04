@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{# Affichée quand une page n'existe pas. Seulement si DEBUG = False :    #}
+{# en développement, Django affiche à la place sa page de débogage.      #}
+
+{% block title %}Page introuvable{% endblock %}
+
+{% block content %}
+<div class="card mx-auto text-center" style="max-width: 520px;">
+    <div class="card-body p-5">
+        <p class="display-4 mb-2" aria-hidden="true">🎵</p>
+        <h1 class="h3">Page introuvable</h1>
+        <p class="text-body-secondary">Cette page n'existe pas ou a été supprimée.</p>
+        <a href="{% url 'home' %}" class="btn btn-primary">Retour à l'accueil</a>
+    </div>
+</div>
+{% endblock %}

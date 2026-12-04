@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+<div class="card auth-card mx-auto">
+    <div class="card-body p-4">
+        <h1 class="h3 mb-1">Connexion</h1>
+        <p class="text-body-secondary mb-4">
+            Pas encore de compte ? <a href="{% url 'accounts:register' %}">S'inscrire</a>
+        </p>
+
+        {% if next %}
+            <div class="alert alert-info">Connectez-vous pour accéder à cette page.</div>
+        {% endif %}
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {# Erreurs qui ne concernent pas un seul champ (identifiants faux) #}
+            {% for error in form.non_field_errors %}
+                <div class="alert alert-danger" role="alert">{{ error }}</div>
+            {% endfor %}
+
+            {% include "_form_field.html" with field=form.email %}
+            {% include "_form_field.html" with field=form.password %}
+            {# Page demandée avant la connexion, renvoyée au serveur #}
+            <input type="hidden" name="next" value="{{ next }}">
+            <button type="submit" class="btn btn-primary w-100">Se connecter</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

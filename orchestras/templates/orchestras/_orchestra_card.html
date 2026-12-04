@@ -1,0 +1,40 @@
+{% comment %}
+Carte d'un orchestre, réutilisée par la découverte, les favoris et le
+tableau de bord :
+    {% include "orchestras/_orchestra_card.html" with orchestra=un_orchestre %}
+stretched-link (Bootstrap) rend toute la carte cliquable.
+{% endcomment %}
+<article class="card orchestra-card h-100">
+    <div class="card-body d-flex flex-column">
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <h2 class="h5 card-title mb-0">
+                <a href="{% url 'orchestras:detail' orchestra.id %}"
+                   class="stretched-link text-reset text-decoration-none">{{ orchestra.name }}</a>
+            </h2>
+            {% if orchestra.recruitment_open %}
+                <span class="badge text-bg-success">Recrute</span>
+            {% else %}
+                <span class="badge text-bg-secondary">Complet</span>
+            {% endif %}
+        </div>
+
+        <p class="small text-body-secondary mb-2">
+            📍 {{ orchestra.city }} · 🎵 {{ orchestra.get_musical_style_display }}
+        </p>
+        <p class="card-text">{{ orchestra.description|truncatechars:110 }}</p>
+
+        {# mt-auto pousse ce bloc en bas : toutes les cartes sont alignées #}
+        <div class="mt-auto">
+            {% if orchestra.wanted_instruments_list %}
+                <div class="d-flex flex-wrap gap-1 mb-2" aria-label="Instruments recherchés">
+                    {% for instrument in orchestra.wanted_instruments_list %}
+                        <span class="badge badge-instrument">{{ instrument }}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% with count=orchestra.member_count %}
+                <p class="small text-body-secondary mb-0">👥 {{ count }} membre{{ count|pluralize }}</p>
+            {% endwith %}
+        </div>
+    </div>
+</article>

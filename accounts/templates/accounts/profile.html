@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}{{ musician.username }}{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    {# Colonne de gauche : identité #}
+    <div class="col-lg-4">
+        <div class="card text-center">
+            <div class="card-body p-4">
+                {% include "_avatar.html" with person=musician size=120 %}
+                <h1 class="h3 mt-3 mb-1">{{ musician.username }}</h1>
+                <p class="text-body-secondary mb-2">📍 {{ musician.city|default:"Ville non renseignée" }}</p>
+                <span class="badge text-bg-primary">{{ musician.get_musical_level_display }}</span>
+                <p class="small text-body-secondary mt-3 mb-0">
+                    Membre depuis {{ musician.date_joined|date:"F Y" }}
+                </p>
+                {% if musician == user %}
+                    <a href="{% url 'accounts:settings' %}" class="btn btn-outline-primary btn-sm mt-3">Modifier mon profil</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {# Colonne de droite : informations musicales et orchestres #}
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="section-title">Instruments</h2>
+                <p class="mb-2"><strong>Principal :</strong> {{ musician.main_instrument|default:"non renseigné" }}</p>
+                {% if musician.secondary_instruments_list %}
+                    <p class="mb-1"><strong>Secondaires :</strong></p>
+                    <div class="d-flex flex-wrap gap-1">
+                        {% for instrument in musician.secondary_instruments_list %}
+                            <span class="badge badge-instrument">{{ instrument }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="section-title">À propos</h2>
+                {# linebreaksbr : garde les retours à la ligne de la description #}
+                <p class="mb-0">{{ musician.biography|default:"Pas encore de description."|linebreaksbr }}</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h2 class="section-title">Orchestres</h2>
+                {% if memberships %}
+                    <ul class="list-group list-group-flush">
+                        {% for membership in memberships %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <a href="{% url 'orchestras:detail' membership.orchestra.id %}">{{ membership.orchestra.name }}</a>
+                                <span class="badge text-bg-secondary">{{ membership.get_role_display }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-body-secondary mb-0">Ne fait partie d'aucun orchestre pour l'instant.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

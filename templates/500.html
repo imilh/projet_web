@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+{# Page affichée quand le serveur plante (erreur 500), seulement si DEBUG = False. #}
+{# Elle n'hérite PAS de base.html : Django l'affiche sans contexte (pas de user, #}
+{# pas de request) et elle doit fonctionner même si une partie du site est cassée. #}
+<html lang="fr" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Erreur du serveur · Orchester Map</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <main class="page-content">
+        <div class="card mx-auto text-center mt-5" style="max-width: 520px;">
+            <div class="card-body p-5">
+                <p class="display-4 mb-2" aria-hidden="true">🎻</p>
+                <h1 class="h3">Une fausse note…</h1>
+                <p class="text-body-secondary">Le serveur a rencontré une erreur. Réessayez dans quelques instants.</p>
+                <a href="/" class="btn btn-primary">Retour à l'accueil</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

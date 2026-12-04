@@ -1,0 +1,11 @@
+{% comment %}
+Affiche une case à cocher Django avec Bootstrap (libellé à droite).
+    {% include "_form_check.html" with field=form.remove_picture %}
+{% endcomment %}
+<div class="form-check mb-3">
+    {{ field }}
+    <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {% for error in field.errors %}
+        <div class="invalid-feedback d-block">{{ error }}</div>
+    {% endfor %}
+</div>

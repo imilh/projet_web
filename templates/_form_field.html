@@ -1,0 +1,17 @@
+{% comment %}
+Affiche un champ de formulaire Django avec Bootstrap : libellé, champ,
+texte d'aide et erreurs. Utilisation :
+    {% include "_form_field.html" with field=form.email %}
+La classe CSS du champ (form-control...) est ajoutée par
+add_bootstrap_classes() dans accounts/forms.py.
+{% endcomment %}
+<div class="mb-3">
+    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+    {{ field }}
+    {% if field.help_text %}
+        <div class="form-text">{{ field.help_text }}</div>
+    {% endif %}
+    {% for error in field.errors %}
+        <div class="invalid-feedback d-block">{{ error }}</div>
+    {% endfor %}
+</div>

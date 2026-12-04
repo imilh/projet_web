@@ -1,0 +1,13 @@
+{% comment %}
+Avatar rond d'un musicien. Utilisation dans un autre template :
+    {% include "_avatar.html" with person=un_utilisateur size=48 %}
+Affiche la photo de profil si elle existe, sinon la première lettre du pseudo.
+Le "_" au début du nom indique un morceau de page, pas une page entière.
+{% endcomment %}
+{% if person.profile_picture %}
+    <img src="{{ person.profile_picture.url }}" alt="Photo de {{ person.username }}"
+         class="avatar" style="width: {{ size }}px; height: {{ size }}px;">
+{% else %}
+    <span class="avatar" aria-hidden="true"
+          style="width: {{ size }}px; height: {{ size }}px; font-size: calc({{ size }}px * 0.42);">{{ person.username|first|upper }}</span>
+{% endif %}

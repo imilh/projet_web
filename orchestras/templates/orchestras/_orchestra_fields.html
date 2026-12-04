@@ -1,0 +1,12 @@
+{% comment %}
+Champs du formulaire d'orchestre, communs à la création et à la gestion :
+    {% include "orchestras/_orchestra_fields.html" with form=form %}
+{% endcomment %}
+<div class="row gx-3">
+    <div class="col-12">{% include "_form_field.html" with field=form.name %}</div>
+    <div class="col-md-6">{% include "_form_field.html" with field=form.city %}</div>
+    <div class="col-md-6">{% include "_form_field.html" with field=form.musical_style %}</div>
+    <div class="col-12">{% include "_form_field.html" with field=form.description %}</div>
+    <div class="col-12">{% include "_form_field.html" with field=form.wanted_instruments %}</div>
+    <div class="col-12">{% include "_form_check.html" with field=form.recruitment_open %}</div>
+</div>

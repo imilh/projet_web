@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Mes favoris{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">Mes orchestres favoris</h1>
+
+{% if orchestras %}
+    <div id="favorites-grid" class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+        {% for orchestra in orchestras %}
+            <div class="col favorite-item">
+                {% include "orchestras/_orchestra_card.html" %}
+                {# Formulaire placé SOUS la carte : la carte entière est un lien #}
+                {# (stretched-link), un bouton à l'intérieur ne serait pas cliquable. #}
+                {# data-remove-on-success : main.js retire la carte après le clic. #}
+                <form method="post" action="{% url 'orchestras:toggle_favorite' orchestra.id %}"
+                      class="favorite-form mt-2" data-remove-on-success="true">
+                    {% csrf_token %}
+                    {# visually-hidden : texte lu par les lecteurs d'écran mais invisible, #}
+                    {# pour savoir QUEL orchestre le bouton retire. #}
+                    <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                        Retirer des favoris<span class="visually-hidden"> : {{ orchestra.name }}</span>
+                    </button>
+                </form>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+{# Message affiché s'il n'y a pas de favori (d-none le cache sinon). #}
+{# main.js l'affiche quand on retire le dernier favori. #}
+<div id="favorites-empty" class="card {% if orchestras %}d-none{% endif %}">
+    <div class="card-body text-center py-5">
+        <p class="display-6 mb-2" aria-hidden="true">⭐</p>
+        <p class="text-body-secondary mb-3">Vous n'avez pas encore d'orchestre favori.</p>
+        <a href="{% url 'orchestras:discover' %}" class="btn btn-primary">Découvrir des orchestres</a>
+    </div>
+</div>
+{% endblock %}

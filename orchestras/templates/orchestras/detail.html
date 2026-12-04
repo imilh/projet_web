@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}{{ orchestra.name }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'orchestras:discover' %}" class="d-inline-block mb-3">← Retour aux orchestres</a>
+
+<div class="card mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <h1 class="h2 mb-2">{{ orchestra.name }}</h1>
+                <p class="text-body-secondary mb-2">
+                    📍 {{ orchestra.city }} · 🎵 {{ orchestra.get_musical_style_display }}
+                    · Créé le {{ orchestra.created_at|date:"j F Y" }}
+                </p>
+                {% if orchestra.recruitment_open %}
+                    <span class="badge text-bg-success">Recrutement ouvert</span>
+                {% else %}
+                    <span class="badge text-bg-secondary">Recrutement fermé</span>
+                {% endif %}
+            </div>
+
+            {# Boutons d'action #}
+            <div class="d-flex flex-wrap align-items-start gap-2">
+                {# Favori : main.js intercepte l'envoi et le fait en AJAX. #}
+                {# aria-pressed : indique aux lecteurs d'écran si le bouton est « enfoncé » #}
+                <form method="post" action="{% url 'orchestras:toggle_favorite' orchestra.id %}" class="favorite-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-primary" aria-pressed="{{ is_favorite|yesno:'true,false' }}">
+                        {% if is_favorite %}★ Dans mes favoris{% else %}☆ Ajouter aux favoris{% endif %}
+                    </button>
+                </form>
+                {% if is_admin %}
+                    <a href="{% url 'orchestras:manage' orchestra.id %}" class="btn btn-outline-primary">⚙️ Gérer</a>
+                {% endif %}
+
+                {% if is_member %}
+                    <a href="{% url 'chat:room' orchestra.id %}" class="btn btn-primary">💬 Discussion</a>
+                    {% if not is_admin %}
+                        <form method="post" action="{% url 'orchestras:leave' orchestra.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-danger">Quitter</button>
+                        </form>
+                    {% endif %}
+                {% elif join_request.status == 'pending' %}
+                    <button type="button" class="btn btn-secondary" disabled>⏳ Demande en attente</button>
+                {% elif orchestra.recruitment_open %}
+                    <form method="post" action="{% url 'orchestras:join' orchestra.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-primary">
+                            {% if join_request.status == 'refused' %}Redemander à rejoindre{% else %}Demander à rejoindre{% endif %}
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if not is_member and join_request.status == 'refused' %}
+            <p class="small text-body-secondary mt-3 mb-0">Votre précédente demande a été refusée.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <section class="card mb-4" aria-labelledby="about-title">
+            <div class="card-body">
+                <h2 id="about-title" class="section-title">Présentation</h2>
+                <p class="mb-0">{{ orchestra.description|linebreaksbr }}</p>
+            </div>
+        </section>
+
+        <section class="card" aria-labelledby="wanted-title">
+            <div class="card-body">
+                <h2 id="wanted-title" class="section-title">Instruments recherchés</h2>
+                {% if orchestra.wanted_instruments_list %}
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for instrument in orchestra.wanted_instruments_list %}
+                            <span class="badge badge-instrument fs-6">{{ instrument }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-body-secondary mb-0">Aucun instrument précis.</p>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+
+    <div class="col-lg-5">
+        <section class="card" aria-labelledby="members-title">
+            <div class="card-body">
+                <h2 id="members-title" class="section-title">Membres ({{ members|length }})</h2>
+                <ul class="list-unstyled mb-0">
+                    {% for member in members %}
+                        <li class="d-flex align-items-center gap-3 py-2">
+                            {% include "_avatar.html" with person=member.user size=40 %}
+                            <div class="flex-grow-1">
+                                <a href="{% url 'accounts:profile' member.user.id %}" class="fw-semibold">{{ member.user.username }}</a>
+                                <div class="small text-body-secondary">{{ member.user.main_instrument }}</div>
+                            </div>
+                            {% if member.role == 'admin' %}
+                                <span class="badge text-bg-primary">Admin</span>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

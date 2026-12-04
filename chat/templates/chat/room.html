@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Discussion · {{ orchestra.name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+        <a href="{% url 'orchestras:detail' orchestra.id %}" class="small">← {{ orchestra.name }}</a>
+        <h1 class="h3 mb-0">💬 Salon de discussion</h1>
+    </div>
+    {% if is_admin %}
+        <span class="badge text-bg-primary">Vous êtes modérateur de ce salon</span>
+    {% endif %}
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-9">
+        <div class="card">
+            {# Les adresses dont chat.js a besoin sont données dans des #}
+            {# attributs data-... : le JavaScript n'a pas d'URL en dur.  #}
+            {# aria-live : les lecteurs d'écran annoncent les nouveaux messages #}
+            <div id="chat-box" class="card-body chat-box d-flex flex-column gap-2"
+                 aria-live="polite" aria-label="Messages du salon" tabindex="0"
+                 data-messages-url="{% url 'chat:get_messages' orchestra.id %}"
+                 data-send-url="{% url 'chat:send_message' orchestra.id %}"
+                 data-delete-url="{% url 'chat:delete_message' orchestra.id %}">
+                <p id="chat-empty" class="text-body-secondary text-center my-auto">Chargement des messages…</p>
+            </div>
+
+            <div class="card-footer">
+                {# Barre d'émojis : un clic insère l'émoji dans le message #}
+                <div class="d-flex flex-wrap gap-1 mb-2" role="group" aria-label="Insérer un émoji">
+                    {% for emoji in emojis %}
+                        <button type="button" class="btn btn-sm btn-light emoji-btn" data-emoji="{{ emoji }}"
+                                aria-label="Insérer {{ emoji }}">{{ emoji }}</button>
+                    {% endfor %}
+                </div>
+                <form id="chat-form" class="d-flex gap-2" autocomplete="off">
+                    <label for="chat-input" class="visually-hidden">Votre message</label>
+                    <input type="text" id="chat-input" class="form-control"
+                           placeholder="Écrire un message… (Entrée pour envoyer)" maxlength="{{ max_length }}">
+                    <button type="submit" class="btn btn-primary">Envoyer</button>
+                </form>
+                <div id="chat-error" class="small text-danger mt-1" role="alert"></div>
+            </div>
+        </div>
+    </div>
+
+    {# Liste des membres (masquée sur petit écran pour laisser la place au chat) #}
+    <aside class="col-lg-3 d-none d-lg-block">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="section-title">Membres ({{ members|length }})</h2>
+                <ul class="list-unstyled mb-0">
+                    {% for member in members %}
+                        <li class="d-flex align-items-center gap-2 py-1">
+                            {% include "_avatar.html" with person=member.user size=28 %}
+                            <a href="{% url 'accounts:profile' member.user.id %}" class="text-truncate">{{ member.user.username }}</a>
+                            {% if member.role == 'admin' %}<span class="badge text-bg-primary ms-auto">Admin</span>{% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/chat.js' %}"></script>
+{% endblock %}

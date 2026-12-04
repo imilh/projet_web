@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{# Affichée par Django quand une vue lève PermissionDenied (accès interdit) #}
+
+{% block title %}Accès interdit{% endblock %}
+
+{% block content %}
+<div class="card mx-auto text-center" style="max-width: 520px;">
+    <div class="card-body p-5">
+        <p class="display-4 mb-2" aria-hidden="true">🔒</p>
+        <h1 class="h3">Accès interdit</h1>
+        <p class="text-body-secondary">Vous n'avez pas les droits pour accéder à cette page.</p>
+        <a href="{% url 'home' %}" class="btn btn-primary">Retour à l'accueil</a>
+    </div>
+</div>
+{% endblock %}

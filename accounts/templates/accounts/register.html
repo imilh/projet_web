@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+<div class="card auth-card mx-auto">
+    <div class="card-body p-4">
+        <h1 class="h3 mb-1">Créer un compte</h1>
+        <p class="text-body-secondary mb-4">
+            Déjà inscrit ? <a href="{% url 'accounts:login' %}">Se connecter</a>
+        </p>
+
+        {# novalidate : on laisse le serveur faire toutes les vérifications, #}
+        {# pour que les messages d'erreur soient toujours ceux de Django.   #}
+        <form method="post" novalidate>
+            {# Jeton CSRF : prouve que le formulaire vient bien de notre site #}
+            {% csrf_token %}
+            <div class="row gx-3">
+                <div class="col-md-6">{% include "_form_field.html" with field=form.username %}</div>
+                <div class="col-md-6">{% include "_form_field.html" with field=form.email %}</div>
+                <div class="col-12">{% include "_form_field.html" with field=form.password %}</div>
+                <div class="col-md-6">{% include "_form_field.html" with field=form.city %}</div>
+                <div class="col-md-6">{% include "_form_field.html" with field=form.main_instrument %}</div>
+                <div class="col-12">{% include "_form_field.html" with field=form.musical_level %}</div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 mt-2">Créer mon compte</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

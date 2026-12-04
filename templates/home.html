@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{# extends : cette page reprend base.html et ne remplit que ses blocs #}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<section class="hero p-4 p-md-5 mb-4">
+    <p class="hero-kicker text-uppercase small fw-semibold mb-2">La plateforme des musiciens</p>
+    <h1 class="display-5 fw-bold mb-3">Trouvez l'orchestre<br>qui vous ressemble.</h1>
+    <p class="lead mb-4 col-lg-8">
+        Créez votre profil musical, découvrez les orchestres près de chez vous,
+        demandez à les rejoindre et discutez avec leurs membres.
+    </p>
+    {% if user.is_authenticated %}
+        <a class="btn btn-light btn-lg" href="{% url 'dashboard' %}">Mon tableau de bord</a>
+    {% else %}
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-light btn-lg" href="{% url 'accounts:register' %}">Créer un compte</a>
+            <a class="btn btn-outline-light btn-lg" href="{% url 'accounts:login' %}">Se connecter</a>
+        </div>
+    {% endif %}
+</section>
+
+<section class="mb-4" aria-labelledby="how-title">
+    <h2 id="how-title" class="section-title">Comment ça marche ?</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        <div class="col">
+            <div class="card h-100"><div class="card-body">
+                <span class="step-number">1</span>
+                <h3 class="h5">Créez votre profil</h3>
+                <p class="card-text text-body-secondary">Indiquez votre ville, vos instruments et votre niveau.</p>
+            </div></div>
+        </div>
+        <div class="col">
+            <div class="card h-100"><div class="card-body">
+                <span class="step-number">2</span>
+                <h3 class="h5">Trouvez un orchestre</h3>
+                <p class="card-text text-body-secondary">Filtrez par ville, style ou instrument recherché, puis envoyez une demande.</p>
+            </div></div>
+        </div>
+        <div class="col">
+            <div class="card h-100"><div class="card-body">
+                <span class="step-number">3</span>
+                <h3 class="h5">Jouez ensemble</h3>
+                <p class="card-text text-body-secondary">Une fois accepté, discutez avec les membres dans le salon de l'orchestre.</p>
+            </div></div>
+        </div>
+    </div>
+</section>
+
+<section class="row row-cols-2 g-3 text-center" aria-label="Chiffres du site">
+    <div class="col">
+        <div class="card"><div class="card-body">
+            <p class="display-6 fw-bold mb-0">{{ musician_count }}</p>
+            <p class="text-body-secondary mb-0">musicien{{ musician_count|pluralize }}</p>
+        </div></div>
+    </div>
+    <div class="col">
+        <div class="card"><div class="card-body">
+            <p class="display-6 fw-bold mb-0">{{ orchestra_count }}</p>
+            <p class="text-body-secondary mb-0">orchestre{{ orchestra_count|pluralize }}</p>
+        </div></div>
+    </div>
+</section>
+{% endblock %}

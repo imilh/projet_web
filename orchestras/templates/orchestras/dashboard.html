@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-1">Bonjour {{ user.username }} 👋</h1>
+<p class="text-body-secondary mb-4">Voici ce qui se passe dans vos orchestres.</p>
+
+{# Raccourcis vers les principales fonctionnalités #}
+<nav class="row row-cols-2 row-cols-md-4 g-3 mb-4" aria-label="Raccourcis">
+    <div class="col"><a href="{% url 'orchestras:discover' %}" class="btn btn-outline-primary w-100 py-3">🔍<br>Découvrir</a></div>
+    <div class="col"><a href="{% url 'orchestras:create' %}" class="btn btn-outline-primary w-100 py-3">➕<br>Créer un orchestre</a></div>
+    <div class="col"><a href="#discussions" class="btn btn-outline-primary w-100 py-3">💬<br>Mes discussions</a></div>
+    <div class="col"><a href="{% url 'accounts:settings' %}" class="btn btn-outline-primary w-100 py-3">✏️<br>Modifier mon profil</a></div>
+</nav>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        {# ----- Orchestres dont je suis membre ----- #}
+        <section id="discussions" class="card mb-4" aria-labelledby="my-orchestras-title">
+            <div class="card-body">
+                <h2 id="my-orchestras-title" class="section-title">Mes orchestres et discussions</h2>
+                {% if memberships %}
+                    <ul class="list-group list-group-flush">
+                        {% for membership in memberships %}
+                            <li class="list-group-item px-0 d-flex flex-wrap align-items-center gap-2">
+                                <div class="flex-grow-1">
+                                    <a href="{% url 'orchestras:detail' membership.orchestra.id %}" class="fw-semibold">{{ membership.orchestra.name }}</a>
+                                    {% if membership.role == 'admin' %}<span class="badge text-bg-primary ms-1">Admin</span>{% endif %}
+                                    <div class="small text-body-secondary">📍 {{ membership.orchestra.city }} · {{ membership.orchestra.get_musical_style_display }}</div>
+                                </div>
+                                <a href="{% url 'chat:room' membership.orchestra.id %}" class="btn btn-sm btn-primary">💬 Discussion</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-body-secondary mb-0">
+                        Vous ne faites partie d'aucun orchestre pour l'instant.
+                        <a href="{% url 'orchestras:discover' %}">Trouvez-en un</a> !
+                    </p>
+                {% endif %}
+            </div>
+        </section>
+
+        {# ----- Orchestres que j'ai créés ----- #}
+        <section class="card" aria-labelledby="created-title">
+            <div class="card-body">
+                <h2 id="created-title" class="section-title">Orchestres que j'ai créés</h2>
+                {% if created_orchestras %}
+                    <ul class="list-group list-group-flush">
+                        {% for orchestra in created_orchestras %}
+                            {# with : on appelle la méthode une seule fois (une requête SQL) #}
+                            {% with pending=orchestra.pending_requests_count %}
+                                <li class="list-group-item px-0 d-flex flex-wrap align-items-center gap-2">
+                                    <div class="flex-grow-1">
+                                        <a href="{% url 'orchestras:detail' orchestra.id %}" class="fw-semibold">{{ orchestra.name }}</a>
+                                        {% if pending %}
+                                            <span class="badge text-bg-warning ms-1">{{ pending }} demande{{ pending|pluralize }} en attente</span>
+                                        {% endif %}
+                                    </div>
+                                    <a href="{% url 'orchestras:manage' orchestra.id %}" class="btn btn-sm btn-outline-primary">⚙️ Gérer</a>
+                                </li>
+                            {% endwith %}
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-body-secondary mb-0">
+                        Vous n'avez créé aucun orchestre.
+                        <a href="{% url 'orchestras:create' %}">Créer le premier</a>
+                    </p>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+
+    <div class="col-lg-4">
+        {# ----- Résumé du profil ----- #}
+        <section class="card mb-4" aria-labelledby="summary-title">
+            <div class="card-body">
+                <h2 id="summary-title" class="section-title">Mon profil</h2>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    {% include "_avatar.html" with person=user size=56 %}
+                    <div>
+                        <div class="fw-semibold">{{ user.username }}</div>
+                        <div class="small text-body-secondary">{{ user.get_musical_level_display }}</div>
+                    </div>
+                </div>
+                <ul class="list-unstyled small mb-3">
+                    <li>📍 {{ user.city }}</li>
+                    <li>🎻 {{ user.main_instrument }}</li>
+                </ul>
+                <a href="{% url 'accounts:profile' user.id %}" class="btn btn-sm btn-outline-primary">Voir mon profil public</a>
+            </div>
+        </section>
+
+        {# ----- Mes demandes d'adhésion et leur état ----- #}
+        <section class="card mb-4" aria-labelledby="requests-title">
+            <div class="card-body">
+                <h2 id="requests-title" class="section-title">Mes demandes d'adhésion</h2>
+                {% if join_requests %}
+                    <ul class="list-unstyled mb-0">
+                        {% for join_request in join_requests %}
+                            <li class="d-flex justify-content-between align-items-center gap-2 py-1">
+                                <a href="{% url 'orchestras:detail' join_request.orchestra.id %}" class="text-truncate">{{ join_request.orchestra.name }}</a>
+                                {% if join_request.status == 'pending' %}
+                                    <span class="badge text-bg-warning">En attente</span>
+                                {% elif join_request.status == 'accepted' %}
+                                    <span class="badge text-bg-success">Acceptée</span>
+                                {% else %}
+                                    <span class="badge text-bg-danger">Refusée</span>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-body-secondary mb-0">Aucune demande envoyée.</p>
+                {% endif %}
+            </div>
+        </section>
+
+        {# ----- Notifications (calculées par build_notifications) ----- #}
+        <section class="card" aria-labelledby="notif-title">
+            <div class="card-body">
+                <h2 id="notif-title" class="section-title">Notifications</h2>
+                {% if notifications %}
+                    <ul class="list-unstyled mb-0">
+                        {% for notification in notifications %}
+                            <li class="d-flex gap-2 py-2 {% if not forloop.last %}border-bottom{% endif %}">
+                                <span aria-hidden="true">{{ notification.icon }}</span>
+                                <div class="small">
+                                    <a href="{{ notification.url }}" class="text-reset">{{ notification.text }}</a>
+                                    {# timesince : « 3 heures », « 2 jours »... #}
+                                    <div class="text-body-secondary">il y a {{ notification.date|timesince }}</div>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-body-secondary mb-0">Rien de nouveau pour l'instant.</p>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

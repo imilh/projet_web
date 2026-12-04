@@ -1,0 +1,318 @@
+/* =====================================================================
+   Orchester Map : feuille de style personnelle
+   Chargée APRÈS Bootstrap : nos règles remplacent celles de Bootstrap.
+
+   1. Couleurs et thèmes (variables CSS)
+   2. Mise en page : barre latérale + contenu
+   3. Composants : boutons, formulaires, cartes, badges, avatars
+   4. Pages : accueil, connexion, chat
+   ===================================================================== */
+
+
+/* ---------- 1. Couleurs et thèmes ----------------------------------- */
+
+/* Une variable CSS (--nom) se définit une fois et s'utilise partout avec
+   var(--nom). Changer de thème revient à changer la valeur des variables :
+   Bootstrap passe de l'un à l'autre grâce à l'attribut data-bs-theme
+   posé sur la balise <html>. Nos variables commencent par --om-
+   (Orchester Map), celles de Bootstrap par --bs-. */
+
+:root,
+[data-bs-theme="light"] {
+    --om-accent: #7c3aed;          /* violet électrique : couleur principale */
+    --om-accent-hover: #6d28d9;
+    --om-accent-soft: #ede9fe;     /* fond léger des badges */
+    --om-accent-text: #5b21b6;     /* texte violet bien lisible */
+    --om-black: #0f0f14;           /* barre latérale */
+    --om-surface: #ffffff;         /* fond des cartes */
+
+    --bs-body-bg: #f6f5fb;
+    --bs-primary: #7c3aed;
+    --bs-primary-rgb: 124, 58, 237;
+    --bs-link-color: #6d28d9;
+    --bs-link-color-rgb: 109, 40, 217;
+    --bs-link-hover-color: #5b21b6;
+    --bs-link-hover-color-rgb: 91, 33, 182;
+}
+
+[data-bs-theme="dark"] {
+    --om-accent-soft: rgba(167, 139, 250, 0.16);
+    --om-accent-text: #c4b5fd;
+    --om-surface: #17161f;
+
+    --bs-body-bg: #0b0a10;
+    --bs-link-color: #a78bfa;
+    --bs-link-color-rgb: 167, 139, 250;
+    --bs-link-hover-color: #c4b5fd;
+    --bs-link-hover-color-rgb: 196, 181, 253;
+}
+
+
+/* ---------- 2. Mise en page ----------------------------------------- */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* La colonne de droite prend toute la place restante.
+   min-width: 0 empêche un long texte d'élargir la page. */
+.page {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-content {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem;
+}
+
+.page-footer {
+    padding: 1rem 1.25rem;
+    text-align: center;
+}
+
+.brand {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+}
+
+/* Barre du haut (petits écrans) */
+.topbar {
+    background-color: var(--om-black);
+}
+
+/* Barre latérale toujours noire, quel que soit le thème.
+   Bootstrap force un fond transparent (!important) sur .offcanvas-lg :
+   on écrit un sélecteur plus précis, lui aussi en !important. */
+.sidebar.offcanvas-lg,
+.sidebar .offcanvas-body {
+    background-color: var(--om-black) !important;
+}
+
+.sidebar .offcanvas-body {
+    display: flex;
+    padding: 1.25rem;
+}
+
+.sidebar .nav-link {
+    color: #cfcfdc;
+    border-radius: 0.6rem;
+}
+
+.sidebar .nav-link:hover {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.sidebar .nav-pills .nav-link.active {
+    color: #fff;
+    background-color: var(--om-accent);
+}
+
+/* Grands écrans : la barre devient une colonne fixe de 250 px */
+@media (min-width: 992px) {
+    .sidebar {
+        width: 250px;
+        flex-shrink: 0;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+    }
+
+    .sidebar .offcanvas-body {
+        height: 100%;
+    }
+
+    .page-content {
+        padding: 2rem;
+    }
+}
+
+/* Lien « Aller au contenu » quand il reçoit le focus clavier */
+.skip-link:focus {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 2000;
+    padding: 0.5rem 1rem;
+    color: #fff;
+    background-color: var(--om-accent);
+    border-radius: 0.5rem;
+}
+
+/* Contour bien visible pour la navigation au clavier (accessibilité) */
+:focus-visible {
+    outline: 3px solid #a78bfa;
+    outline-offset: 2px;
+}
+
+
+/* ---------- 3. Composants ------------------------------------------- */
+
+/* Boutons : on remplace le bleu de Bootstrap par notre violet en
+   modifiant les variables des classes .btn-primary et .btn-outline-primary */
+.btn-primary {
+    --bs-btn-bg: var(--om-accent);
+    --bs-btn-border-color: var(--om-accent);
+    --bs-btn-hover-bg: var(--om-accent-hover);
+    --bs-btn-hover-border-color: var(--om-accent-hover);
+    --bs-btn-active-bg: var(--om-accent-hover);
+    --bs-btn-active-border-color: var(--om-accent-hover);
+    --bs-btn-disabled-bg: var(--om-accent);
+    --bs-btn-disabled-border-color: var(--om-accent);
+    --bs-btn-focus-shadow-rgb: 124, 58, 237;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--om-accent-text);
+    --bs-btn-border-color: var(--om-accent);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--om-accent);
+    --bs-btn-hover-border-color: var(--om-accent);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--om-accent-hover);
+    --bs-btn-active-border-color: var(--om-accent-hover);
+    --bs-btn-focus-shadow-rgb: 124, 58, 237;
+}
+
+.btn {
+    border-radius: 0.6rem;
+}
+
+/* Champs de formulaire : contour violet quand on clique dedans */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--om-accent);
+    box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: var(--om-accent);
+    border-color: var(--om-accent);
+}
+
+/* Cartes : coins arrondis, fond légèrement différent de la page */
+.card {
+    --bs-card-bg: var(--om-surface);
+    --bs-card-border-radius: 1rem;
+    --bs-card-inner-border-radius: 1rem;
+    border-color: var(--bs-border-color-translucent);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Carte d'orchestre : se soulève un peu au survol (animation simple) */
+.orchestra-card {
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.orchestra-card:hover,
+.orchestra-card:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.15);
+}
+
+/* Badge d'instrument */
+.badge-instrument {
+    color: var(--om-accent-text);
+    background-color: var(--om-accent-soft);
+    font-weight: 500;
+}
+
+/* Avatar rond (photo ou initiale) ; la taille est donnée par _avatar.html */
+.avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    object-fit: cover;
+    color: #fff;
+    font-weight: 600;
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+}
+
+/* Titre de section avec petite marge sous la barre */
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+
+/* ---------- 4. Pages ------------------------------------------------ */
+
+/* Accueil : grand bandeau noir dégradé vers le violet */
+.hero {
+    color: #fff;
+    background: linear-gradient(135deg, #0f0f14 0%, #2e1065 55%, #7c3aed 100%);
+    border-radius: 1.25rem;
+}
+
+.hero-kicker {
+    color: #c4b5fd;
+    letter-spacing: 0.08em;
+}
+
+/* Numéro des étapes « Comment ça marche ? » */
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 0.75rem;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: 700;
+    background-color: var(--om-accent);
+}
+
+/* Connexion et inscription : carte centrée pas trop large */
+.auth-card {
+    max-width: 560px;
+}
+
+/* Chat : zone des messages qui défile, le champ de saisie reste en bas */
+.chat-box {
+    height: calc(100vh - 320px);
+    min-height: 320px;
+    overflow-y: auto;
+}
+
+.chat-message {
+    max-width: 75%;
+    padding: 0.5rem 0.85rem;
+    border-radius: 1rem;
+    background-color: var(--bs-tertiary-bg);
+}
+
+/* Mes propres messages : à droite et en violet */
+.chat-message.mine {
+    margin-left: auto;
+    color: #fff;
+    background-color: var(--om-accent);
+}
+
+.chat-message.mine .text-body-secondary {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* Garde les retours à la ligne et coupe les mots très longs */
+.chat-content {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.emoji-btn {
+    font-size: 1.1rem;
+    line-height: 1;
+}

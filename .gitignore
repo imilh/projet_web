@@ -1,0 +1,16 @@
+# Environnement virtuel Python : chacun recrée le sien avec requirements.txt
+.venv/
+
+# Fichiers compilés par Python
+__pycache__/
+*.pyc
+
+# Base de données locale : chacun a la sienne, remplie avec les données de test
+db.sqlite3
+
+# Photos envoyées par les utilisateurs pendant les tests
+media/*
+!media/.gitkeep
+
+# Fichiers rassemblés par collectstatic au déploiement
+staticfiles/

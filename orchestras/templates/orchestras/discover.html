@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Découvrir{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Découvrir les orchestres</h1>
+    <a href="{% url 'orchestras:create' %}" class="btn btn-primary">➕ Créer un orchestre</a>
+</div>
+
+{# Raccourcis selon le profil de l'utilisateur (de simples liens avec filtres) #}
+<div class="d-flex flex-wrap gap-2 mb-3">
+    {% if user.city %}
+        <a href="?city={{ user.city|urlencode }}" class="btn btn-sm btn-outline-primary">📍 Dans ma ville ({{ user.city }})</a>
+    {% endif %}
+    {% if user.main_instrument %}
+        <a href="?instrument={{ user.main_instrument|urlencode }}&status=open" class="btn btn-sm btn-outline-primary">🎵 Cherchent mon instrument ({{ user.main_instrument }})</a>
+    {% endif %}
+    <a href="{% url 'orchestras:discover' %}" class="btn btn-sm btn-outline-secondary">Tout afficher</a>
+</div>
+
+{# Formulaire GET : les filtres apparaissent dans l'adresse (?city=...).   #}
+{# Sans JavaScript, « Filtrer » recharge la page. Avec discover.js, la      #}
+{# liste se met à jour toute seule pendant la saisie.                      #}
+<form id="filter-form" method="get" action="{% url 'orchestras:discover' %}" class="card mb-4"
+      role="search" aria-label="Filtrer les orchestres">
+    <div class="card-body row g-2 align-items-end">
+        <div class="col-sm-6 col-lg-3">
+            <label for="filter-city" class="form-label small">Ville</label>
+            {# list="..." : propose les villes présentes dans la base #}
+            <input type="text" id="filter-city" name="city" class="form-control"
+                   list="city-list" value="{{ filters.city }}" placeholder="Ex. Mulhouse">
+            <datalist id="city-list">
+                {% for city in cities %}<option value="{{ city }}">{% endfor %}
+            </datalist>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <label for="filter-instrument" class="form-label small">Instrument recherché</label>
+            <input type="text" id="filter-instrument" name="instrument" class="form-control"
+                   list="instrument-list" value="{{ filters.instrument }}" placeholder="Ex. violon">
+            <datalist id="instrument-list">
+                {% for instrument in instruments %}<option value="{{ instrument }}">{% endfor %}
+            </datalist>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+            <label for="filter-style" class="form-label small">Style</label>
+            <select id="filter-style" name="style" class="form-select">
+                <option value="">Tous</option>
+                {% for value, label in style_choices %}
+                    <option value="{{ value }}" {% if filters.style == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+            <label for="filter-status" class="form-label small">Recrutement</label>
+            <select id="filter-status" name="status" class="form-select">
+                <option value="">Tous</option>
+                <option value="open" {% if filters.status == 'open' %}selected{% endif %}>Ouvert</option>
+                <option value="closed" {% if filters.status == 'closed' %}selected{% endif %}>Fermé</option>
+            </select>
+        </div>
+        <div class="col-lg-2 d-grid">
+            <button type="submit" class="btn btn-primary">Filtrer</button>
+        </div>
+    </div>
+</form>
+
+{# aria-live : les lecteurs d'écran annoncent le nouveau résultat #}
+<div id="orchestra-list" aria-live="polite">
+    {% include "orchestras/_orchestra_list.html" %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/discover.js' %}"></script>
+{% endblock %}
