@@ -1,5 +1,5 @@
 /* =====================================================================
-   Orchester Map : feuille de style personnelle
+   Écho : feuille de style personnelle
    Chargée APRÈS Bootstrap : nos règles remplacent celles de Bootstrap.
 
    1. Couleurs et thèmes (variables CSS)
@@ -14,17 +14,17 @@
 /* Une variable CSS (--nom) se définit une fois et s'utilise partout avec
    var(--nom). Changer de thème revient à changer la valeur des variables :
    Bootstrap passe de l'un à l'autre grâce à l'attribut data-bs-theme
-   posé sur la balise <html>. Nos variables commencent par --om-
-   (Orchester Map), celles de Bootstrap par --bs-. */
+   posé sur la balise <html>. Nos variables commencent par --echo-,
+   celles de Bootstrap par --bs-. */
 
 :root,
 [data-bs-theme="light"] {
-    --om-accent: #7c3aed;          /* violet électrique : couleur principale */
-    --om-accent-hover: #6d28d9;
-    --om-accent-soft: #ede9fe;     /* fond léger des badges */
-    --om-accent-text: #5b21b6;     /* texte violet bien lisible */
-    --om-black: #0f0f14;           /* barre latérale */
-    --om-surface: #ffffff;         /* fond des cartes */
+    --echo-accent: #7c3aed;          /* violet électrique : couleur principale */
+    --echo-accent-hover: #6d28d9;
+    --echo-accent-soft: #ede9fe;     /* fond léger des badges */
+    --echo-accent-text: #5b21b6;     /* texte violet bien lisible */
+    --echo-black: #0f0f14;           /* barre latérale */
+    --echo-surface: #ffffff;         /* fond des cartes */
 
     --bs-body-bg: #f6f5fb;
     --bs-primary: #7c3aed;
@@ -36,9 +36,9 @@
 }
 
 [data-bs-theme="dark"] {
-    --om-accent-soft: rgba(167, 139, 250, 0.16);
-    --om-accent-text: #c4b5fd;
-    --om-surface: #17161f;
+    --echo-accent-soft: rgba(167, 139, 250, 0.16);
+    --echo-accent-text: #c4b5fd;
+    --echo-surface: #17161f;
 
     --bs-body-bg: #0b0a10;
     --bs-link-color: #a78bfa;
@@ -84,9 +84,18 @@
     text-decoration: none;
 }
 
+/* Slogan affiché sous le nom du site dans la barre latérale */
+.brand-slogan {
+    display: block;
+    color: #c4b5fd;
+    font-size: 0.8rem;
+    font-weight: 400;
+    font-style: italic;
+}
+
 /* Barre du haut (petits écrans) */
 .topbar {
-    background-color: var(--om-black);
+    background-color: var(--echo-black);
 }
 
 /* Barre latérale toujours noire, quel que soit le thème.
@@ -94,7 +103,7 @@
    on écrit un sélecteur plus précis, lui aussi en !important. */
 .sidebar.offcanvas-lg,
 .sidebar .offcanvas-body {
-    background-color: var(--om-black) !important;
+    background-color: var(--echo-black) !important;
 }
 
 .sidebar .offcanvas-body {
@@ -114,7 +123,7 @@
 
 .sidebar .nav-pills .nav-link.active {
     color: #fff;
-    background-color: var(--om-accent);
+    background-color: var(--echo-accent);
 }
 
 /* Grands écrans : la barre devient une colonne fixe de 250 px */
@@ -144,7 +153,7 @@
     z-index: 2000;
     padding: 0.5rem 1rem;
     color: #fff;
-    background-color: var(--om-accent);
+    background-color: var(--echo-accent);
     border-radius: 0.5rem;
 }
 
@@ -160,26 +169,26 @@
 /* Boutons : on remplace le bleu de Bootstrap par notre violet en
    modifiant les variables des classes .btn-primary et .btn-outline-primary */
 .btn-primary {
-    --bs-btn-bg: var(--om-accent);
-    --bs-btn-border-color: var(--om-accent);
-    --bs-btn-hover-bg: var(--om-accent-hover);
-    --bs-btn-hover-border-color: var(--om-accent-hover);
-    --bs-btn-active-bg: var(--om-accent-hover);
-    --bs-btn-active-border-color: var(--om-accent-hover);
-    --bs-btn-disabled-bg: var(--om-accent);
-    --bs-btn-disabled-border-color: var(--om-accent);
+    --bs-btn-bg: var(--echo-accent);
+    --bs-btn-border-color: var(--echo-accent);
+    --bs-btn-hover-bg: var(--echo-accent-hover);
+    --bs-btn-hover-border-color: var(--echo-accent-hover);
+    --bs-btn-active-bg: var(--echo-accent-hover);
+    --bs-btn-active-border-color: var(--echo-accent-hover);
+    --bs-btn-disabled-bg: var(--echo-accent);
+    --bs-btn-disabled-border-color: var(--echo-accent);
     --bs-btn-focus-shadow-rgb: 124, 58, 237;
 }
 
 .btn-outline-primary {
-    --bs-btn-color: var(--om-accent-text);
-    --bs-btn-border-color: var(--om-accent);
+    --bs-btn-color: var(--echo-accent-text);
+    --bs-btn-border-color: var(--echo-accent);
     --bs-btn-hover-color: #fff;
-    --bs-btn-hover-bg: var(--om-accent);
-    --bs-btn-hover-border-color: var(--om-accent);
+    --bs-btn-hover-bg: var(--echo-accent);
+    --bs-btn-hover-border-color: var(--echo-accent);
     --bs-btn-active-color: #fff;
-    --bs-btn-active-bg: var(--om-accent-hover);
-    --bs-btn-active-border-color: var(--om-accent-hover);
+    --bs-btn-active-bg: var(--echo-accent-hover);
+    --bs-btn-active-border-color: var(--echo-accent-hover);
     --bs-btn-focus-shadow-rgb: 124, 58, 237;
 }
 
@@ -191,18 +200,18 @@
 .form-control:focus,
 .form-select:focus,
 .form-check-input:focus {
-    border-color: var(--om-accent);
+    border-color: var(--echo-accent);
     box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.25);
 }
 
 .form-check-input:checked {
-    background-color: var(--om-accent);
-    border-color: var(--om-accent);
+    background-color: var(--echo-accent);
+    border-color: var(--echo-accent);
 }
 
 /* Cartes : coins arrondis, fond légèrement différent de la page */
 .card {
-    --bs-card-bg: var(--om-surface);
+    --bs-card-bg: var(--echo-surface);
     --bs-card-border-radius: 1rem;
     --bs-card-inner-border-radius: 1rem;
     border-color: var(--bs-border-color-translucent);
@@ -222,8 +231,8 @@
 
 /* Badge d'instrument */
 .badge-instrument {
-    color: var(--om-accent-text);
-    background-color: var(--om-accent-soft);
+    color: var(--echo-accent-text);
+    background-color: var(--echo-accent-soft);
     font-weight: 500;
 }
 
@@ -273,7 +282,7 @@
     border-radius: 50%;
     color: #fff;
     font-weight: 700;
-    background-color: var(--om-accent);
+    background-color: var(--echo-accent);
 }
 
 /* Connexion et inscription : carte centrée pas trop large */
@@ -299,7 +308,7 @@
 .chat-message.mine {
     margin-left: auto;
     color: #fff;
-    background-color: var(--om-accent);
+    background-color: var(--echo-accent);
 }
 
 .chat-message.mine .text-body-secondary {

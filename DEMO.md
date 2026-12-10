@@ -17,7 +17,7 @@ L'ordinateur qui présente doit avoir la dernière version du code ouverte.
 
 | Temps | Action | Ce qu'on dit |
 |---|---|---|
-| 0:00 | Accueil, puis tableau de bord de **A** | « Orchester Map met en relation des musiciens et des orchestres près de chez eux. Ici, le tableau de bord de Léa : ses orchestres, ses demandes, ses notifications. » |
+| 0:00 | Accueil, puis tableau de bord de **A** | « Écho met en relation des musiciens et des orchestres près de chez eux. Ici, le tableau de bord de Léa : ses orchestres, ses demandes, ses notifications. » |
 | 0:25 | **Découvrir** : taper « Strasbourg », cliquer « Cherchent mon instrument » | « Les filtres se mettent à jour sans recharger la page, en AJAX avec jQuery. » |
 | 0:50 | Ouvrir un orchestre, ☆ Favori, puis « Demander à rejoindre » | « Favori en AJAX ; la demande part à l'administrateur de l'orchestre. » |
 | 1:10 | Revenir à l'Orchestre Symphonique, page **Gérer** | « Léa est administratrice : elle modifie l'orchestre, traite les demandes, retire des membres. Un simple membre reçoit une erreur 403, vérifiée côté serveur. » |
@@ -45,11 +45,11 @@ Chaque membre du groupe doit pouvoir répondre sur toutes les parties, pas seule
 | Comment le mot de passe est-il stocké ? | `accounts/forms.py` (`RegisterForm.save`, `set_password`) |
 | Comment fonctionne le thème sombre ? | `main.js` (`#theme-toggle`), `static/css/style.css` (variables), `accounts/views.py` (`set_theme`) |
 | Que fait `transaction.atomic` ? | `orchestras/models.py` (`JoinRequest.accept`), `orchestras/views.py` (`create`) |
-| Comment testez-vous votre code ? | `orchester_map/tests.py`, `*/tests.py`, commande `python manage.py test` |
-| Qu'est-ce qui change en production ? | `orchester_map/settings.py` (variables d'environnement), `DEPLOIEMENT.md` |
+| Comment testez-vous votre code ? | `echo/tests.py`, `*/tests.py`, commande `python manage.py test` |
+| Qu'est-ce qui change en production ? | `echo/settings.py` (variables d'environnement), `DEPLOIEMENT.md` |
 | Que feriez-vous avec plus de temps ? | Bilan du rapport : multilingue, notifications lues/non lues, pagination |
 
 ## Fichiers à ouvrir dans VS Code avant de passer
 
 `orchestras/models.py`, `orchestras/views.py`, `chat/views.py`, `static/js/chat.js`, `static/js/main.js`,
-`templates/base.html`, `orchester_map/settings.py`
+`templates/base.html`, `echo/settings.py`

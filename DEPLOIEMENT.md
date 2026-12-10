@@ -1,14 +1,15 @@
-# Déployer Orchester Map sur Alwaysdata
+# Déployer Écho sur Alwaysdata
 
 Même démarche que le **TD9** (SSH, environnement virtuel, WSGI, `collectstatic`), adaptée au projet.
-Dans les commandes, remplacer `<compte>` par le nom du compte Alwaysdata (par exemple `orchestermap`) :
-le site sera à l'adresse `https://<compte>.alwaysdata.net`.
+Dans les commandes, remplacer `<compte>` par le nom du compte Alwaysdata : le site sera à l'adresse
+`https://<compte>.alwaysdata.net`. Alwaysdata n'accepte pas de sous-domaine du type `<compte>.alwaysdata.net` :
+le projet prend donc la place du site du TD9 (les fichiers du TD9 restent sur le serveur, voir l'étape 6).
 
 > Un seul membre du groupe fait le déploiement, sur son compte. Les deux autres peuvent tester le site en ligne.
 
 ## 0. Ce qui change entre la machine et le serveur
 
-Les réglages sensibles de `orchester_map/settings.py` sont lus dans des **variables d'environnement**.
+Les réglages sensibles de `echo/settings.py` sont lus dans des **variables d'environnement**.
 On n'a donc pas à modifier `settings.py` sur le serveur avec `nano` comme dans le TD9 :
 
 | Variable | En local (par défaut) | Sur Alwaysdata |
@@ -25,7 +26,7 @@ et `500.html`. Les cookies de session ne circulent alors qu'en HTTPS (`SESSION_C
 Depuis le dossier `programmation-web` (le dossier **parent** de `projet_web`) :
 
 ```powershell
-tar -czf orchester_map.tar.gz --exclude=.venv --exclude=.git --exclude=__pycache__ --exclude=staticfiles --exclude=db.sqlite3 --exclude=profile_pictures projet_web
+tar -czf echo.tar.gz --exclude=.venv --exclude=.git --exclude=__pycache__ --exclude=staticfiles --exclude=db.sqlite3 --exclude=profile_pictures projet_web
 ```
 
 On n'envoie ni l'environnement virtuel (il est recréé sur le serveur, qui tourne sous Linux), ni la base
@@ -34,7 +35,7 @@ locale (le serveur aura la sienne), ni les photos de test.
 ## 2. Envoyer l'archive et se connecter en SSH
 
 ```powershell
-scp orchester_map.tar.gz <compte>@ssh-<compte>.alwaysdata.net:
+scp echo.tar.gz <compte>@ssh-<compte>.alwaysdata.net:
 ```
 
 ```powershell
@@ -44,19 +45,20 @@ ssh <compte>@ssh-<compte>.alwaysdata.net
 Les commandes suivantes sont tapées **sur le serveur** :
 
 ```bash
-tar -xzf orchester_map.tar.gz
+tar -xzf echo.tar.gz
 cd projet_web
 ```
 
 ## 3. Environnement virtuel et dépendances
 
 ```bash
-python -m venv ~/djangoenv
-source ~/djangoenv/bin/activate
+python -m venv ~/echoenv
+source ~/echoenv/bin/activate
 pip install -r requirements.txt
 python --version
 ```
 
+Un venv séparé (`echoenv`) laisse intact celui du TD9 (`djangoenv`).
 Django 5.2 demande **Python 3.10 ou plus récent**. Si `python --version` affiche une version plus ancienne,
 choisir une version récente dans **Environnement > Python** sur l'interface Alwaysdata, puis recréer le venv.
 
@@ -100,14 +102,18 @@ python manage.py changepassword admin@example.com
 
 Les comptes musiciens de test gardent le mot de passe commun : ils servent pour la démonstration.
 
-## 6. Configurer le site (interface Alwaysdata, Web > Sites, icône engrenage)
+## 6. Configurer le site (interface Alwaysdata, Web > Sites, engrenage du site `<compte>.alwaysdata.net`)
+
+On reprend le site existant (celui du TD9). **Avant de modifier, noter ses valeurs actuelles** (capture
+d'écran) : pour remettre le TD9 en ligne, il suffira de les remettre, ses fichiers n'étant pas supprimés.
 
 | Champ | Valeur |
 |---|---|
+| Adresses | `<compte>.alwaysdata.net` |
 | Type | Python WSGI |
-| Chemin de l'application | `/projet_web/orchester_map/wsgi.py` |
+| Chemin de l'application | `/projet_web/echo/wsgi.py` |
 | Répertoire de travail | `/projet_web/` |
-| Répertoire du virtualenv | `/djangoenv/` |
+| Répertoire du virtualenv | `/echoenv/` |
 | Chemins statiques (un par ligne) | `/static=/projet_web/staticfiles`<br>`/media=/projet_web/media` |
 | Variables d'environnement | les 3 lignes `DJANGO_DEBUG=False`, `DJANGO_ALLOWED_HOSTS=...`, `DJANGO_SECRET_KEY=...` |
 | SSL | cocher **Forcer HTTPS** |
@@ -115,7 +121,7 @@ Les comptes musiciens de test gardent le mot de passe commun : ils servent pour 
 - **Pourquoi `/media`** : avec `DEBUG = False`, Django ne sert plus les photos de profil (voir `urls.py`).
   C'est donc le serveur web qui les envoie directement depuis le dossier `media/`.
 - **Si le champ « Variables d'environnement » n'existe pas** dans votre interface : ajouter ces trois lignes
-  dans `orchester_map/wsgi.py` **sur le serveur uniquement**, juste après `import os` :
+  dans `echo/wsgi.py` **sur le serveur uniquement**, juste après `import os` :
 
   ```python
   os.environ.setdefault('DJANGO_DEBUG', 'False')
@@ -142,9 +148,9 @@ Sur `https://<compte>.alwaysdata.net` :
 2. Sur le serveur :
 
    ```bash
-   tar -xzf orchester_map.tar.gz
+   tar -xzf echo.tar.gz
    cd projet_web
-   source ~/djangoenv/bin/activate
+   source ~/echoenv/bin/activate
    python manage.py migrate
    python manage.py collectstatic --noinput
    ```
@@ -158,6 +164,8 @@ Sur `https://<compte>.alwaysdata.net` :
 | Symptôme | Cause probable |
 |---|---|
 | `Bad Request (400)` | `DJANGO_ALLOWED_HOSTS` absent ou différent de l'adresse du site |
+| Alerte de certificat sur `https://echo...` | le certificat HTTPS de la nouvelle adresse n'est pas encore créé : voir **Web > SSL** |
+| « Quota dépassé » | l'offre gratuite a 100 Mo pour tout le compte : `du -sh ~` puis supprimer `echo.tar.gz` |
 | Page sans couleurs ni mise en page | `collectstatic` pas lancé, ou chemin statique `/static=...` faux |
 | `403 CSRF` à la connexion | site ouvert en `http://` : activer « Forcer HTTPS » |
 | `Server Error (500)` | lire les journaux : **Logs** dans l'interface, ou `~/admin/logs/` en SSH |

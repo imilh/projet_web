@@ -1,8 +1,10 @@
-# Orchester Map : rapport de projet
+# Écho : rapport de projet
+
+*Ne jouez plus jamais seul.*
 
 **Programmation Web, ENSISA 1A IR, 2026-2027**
 **Groupe** : LAHMAR Meriem Imene, PASSERINO Louis, PINIER Sacha
-**Adresse du site** : `https://<compte>.alwaysdata.net` *(à compléter après le déploiement, voir DEPLOIEMENT.md)*
+**Adresse du site** : https://sachapinier.alwaysdata.net
 **Comptes de démonstration** : `lea_violon@example.com`, `hugo_sax@example.com`… *(mot de passe communiqué au jury à part)*
 
 > **Trame à compléter par le groupe.** Pour chaque fonctionnalité, le sujet demande : un intitulé, qui l'a
@@ -15,7 +17,7 @@
 
 ## Présentation générale
 
-Orchester Map met en relation des musiciens amateurs et des orchestres ou groupes près de chez eux.
+Écho met en relation des musiciens amateurs et des orchestres ou groupes près de chez eux.
 Un musicien crée son profil, découvre les orchestres de sa ville, demande à les rejoindre, puis discute avec les
 autres membres dans le salon de l'orchestre.
 
@@ -101,7 +103,7 @@ Un modèle par table, et des méthodes métier dans les modèles : `Orchestra.is
   - toutes les vues de gestion appellent `get_orchestra_as_admin()`, qui renvoie une erreur 403 sinon ;
   - les objets sont toujours cherchés **dans** l'orchestre (`get_object_or_404(..., orchestra=orchestra)`), donc
     changer un numéro dans l'adresse ne permet pas d'agir sur un autre orchestre.
-- **Vérification** : un test automatique fait le tour de toutes les adresses du site (`orchester_map/tests.py`).
+- **Vérification** : un test automatique fait le tour de toutes les adresses du site (`echo/tests.py`).
 
 ## 8. Chat « temps réel » et émojis
 

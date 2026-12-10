@@ -1,7 +1,7 @@
 """Tests de sécurité transversaux (étape 10) : on fait le tour de TOUTES
 les adresses du site pour vérifier les droits d'accès.
 
-Lancer :  python manage.py test orchester_map
+Lancer :  python manage.py test echo
 """
 from django.test import TestCase
 from django.urls import reverse

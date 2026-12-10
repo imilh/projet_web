@@ -1,4 +1,4 @@
-# Orchester Map — Étape 1 : analyse et conception
+# Écho — Étape 1 : analyse et conception
 
 > Projet de Programmation Web, ENSISA 1A IR, 2026-2027.
 > Rendu le **13/12/2026 à 23h59** sur Moodle, présentation le **18/12/2026** au matin.
@@ -7,7 +7,7 @@
 
 ## 1. Reformulation du projet
 
-**Orchester Map** est un site communautaire pour musiciens :
+**Écho** (slogan : *Ne jouez plus jamais seul.*) est un site communautaire pour musiciens :
 
 1. Un musicien **crée un compte** et renseigne son **profil musical** (ville, instrument, niveau…).
 2. Il **découvre les orchestres** (cartes + filtres : ville, instrument recherché, style, recrutement).
@@ -134,7 +134,7 @@ du trinôme** (le rapport demande « qui l'a développé ? ») :
 projet_web/
 ├── manage.py
 ├── CONCEPTION.md                 ← ce document
-├── orchester_map/                ← configuration du projet
+├── echo/                         ← configuration du projet
 │   ├── settings.py
 │   └── urls.py                   ← inclut les urls des 3 applications
 ├── accounts/

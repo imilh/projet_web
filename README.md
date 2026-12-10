@@ -1,4 +1,6 @@
-# Orchester Map
+# Écho
+
+*Ne jouez plus jamais seul.*
 
 Plateforme communautaire pour musiciens : projet de Programmation Web, ENSISA 1A IR.
 Technologies autorisées : **Django, jQuery, Bootstrap** (voir [CONCEPTION.md](CONCEPTION.md)).
@@ -61,7 +63,7 @@ Le jury recrée la base avec `migrate` puis `seed`. La préparation de la souten
 
 | Dossier | Rôle |
 |---|---|
-| `orchester_map/` | configuration (`settings.py`, `urls.py`) |
+| `echo/` | configuration (`settings.py`, `urls.py`, `wsgi.py`) |
 | `accounts/` | comptes, profils, paramètres |
 | `orchestras/` | orchestres, adhésions, favoris, tableau de bord |
 | `chat/` | salons de discussion |
