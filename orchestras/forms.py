@@ -1,4 +1,3 @@
-"""Formulaires de l'application orchestras."""
 from django import forms
 
 from accounts.forms import add_bootstrap_classes, city_widget
@@ -21,8 +20,6 @@ def normalize_instruments(text):
 
 
 class OrchestraForm(forms.ModelForm):
-    """Création et modification d'un orchestre."""
-
     class Meta:
         model = Orchestra
         # creator et created_at ne sont pas dans le formulaire : la vue les

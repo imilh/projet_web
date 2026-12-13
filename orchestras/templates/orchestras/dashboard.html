@@ -6,7 +6,6 @@
 <h1 class="h3 mb-1">Bonjour {{ user.username }} 👋</h1>
 <p class="text-body-secondary mb-4">Voici ce qui se passe dans vos orchestres.</p>
 
-{# Raccourcis vers les principales fonctionnalités #}
 <nav class="row row-cols-2 row-cols-md-4 g-3 mb-4" aria-label="Raccourcis">
     <div class="col"><a href="{% url 'orchestras:discover' %}" class="btn btn-outline-primary w-100 py-3">🔍<br>Découvrir</a></div>
     <div class="col"><a href="{% url 'orchestras:create' %}" class="btn btn-outline-primary w-100 py-3">➕<br>Créer un orchestre</a></div>
@@ -16,7 +15,6 @@
 
 <div class="row g-4">
     <div class="col-lg-8">
-        {# ----- Orchestres dont je suis membre ----- #}
         <section id="discussions" class="card mb-4" aria-labelledby="my-orchestras-title">
             <div class="card-body">
                 <h2 id="my-orchestras-title" class="section-title">Mes orchestres et discussions</h2>
@@ -42,7 +40,6 @@
             </div>
         </section>
 
-        {# ----- Orchestres que j'ai créés ----- #}
         <section class="card" aria-labelledby="created-title">
             <div class="card-body">
                 <h2 id="created-title" class="section-title">Orchestres que j'ai créés</h2>
@@ -74,7 +71,6 @@
     </div>
 
     <div class="col-lg-4">
-        {# ----- Résumé du profil ----- #}
         <section class="card mb-4" aria-labelledby="summary-title">
             <div class="card-body">
                 <h2 id="summary-title" class="section-title">Mon profil</h2>
@@ -93,7 +89,6 @@
             </div>
         </section>
 
-        {# ----- Mes demandes d'adhésion et leur état ----- #}
         <section class="card mb-4" aria-labelledby="requests-title">
             <div class="card-body">
                 <h2 id="requests-title" class="section-title">Mes demandes d'adhésion</h2>
@@ -118,7 +113,7 @@
             </div>
         </section>
 
-        {# ----- Notifications (calculées par build_notifications) ----- #}
+        {# Notifications calculées par build_notifications (orchestras/views.py) #}
         <section class="card" aria-labelledby="notif-title">
             <div class="card-body">
                 <h2 id="notif-title" class="section-title">Notifications</h2>
@@ -129,7 +124,6 @@
                                 <span aria-hidden="true">{{ notification.icon }}</span>
                                 <div class="small">
                                     <a href="{{ notification.url }}" class="text-reset">{{ notification.text }}</a>
-                                    {# timesince : « 3 heures », « 2 jours »... #}
                                     <div class="text-body-secondary">il y a {{ notification.date|timesince }}</div>
                                 </div>
                             </li>

@@ -1,7 +1,3 @@
-"""Tests du chat.
-
-Lancer :  python manage.py test chat
-"""
 from django.test import TestCase
 from django.urls import reverse
 

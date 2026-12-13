@@ -12,7 +12,6 @@ $(function () {
 
   /** Demande au serveur la liste filtrée et la met dans la page. */
   function reloadList() {
-    // serialize() transforme le formulaire en "city=Mulhouse&style=jazz..."
     const query = $form.serialize();
     $.get($form.attr('action'), query, function (html) {
       $list.html(html);

@@ -1,11 +1,3 @@
-"""Tests automatiques de l'authentification.
-
-Lancer :  python manage.py test accounts
-
-Django crée une base de test vide et temporaire : ces tests ne touchent
-jamais à db.sqlite3. Chaque méthode test_... est un scénario ; self.client
-joue le rôle d'un navigateur.
-"""
 import shutil
 import tempfile
 
@@ -67,7 +59,6 @@ class RegisterTests(TestCase):
 class LoginLogoutTests(TestCase):
 
     def setUp(self):
-        """Exécuté avant chaque test : crée un utilisateur."""
         self.user = User.objects.create_user(
             email='lea@example.com', username='lea', password='MotDePasse123!')
 
@@ -135,7 +126,6 @@ class SettingsTests(TestCase):
         self.url = reverse('accounts:settings')
 
     def profile_data(self, **changes):
-        """Données valides du formulaire de profil, modifiables."""
         data = {'action': 'profile', 'username': 'lea', 'email': 'lea@example.com',
                 'city': 'Mulhouse', 'main_instrument': 'violon',
                 'secondary_instruments': '', 'musical_level': User.BEGINNER,
@@ -152,7 +142,7 @@ class SettingsTests(TestCase):
             city='Strasbourg', secondary_instruments='alto, piano',
             musical_level=User.ADVANCED, biography='Bonjour !'))
         self.assertRedirects(response, self.url)
-        self.user.refresh_from_db()  # relit l'utilisateur depuis la base
+        self.user.refresh_from_db()
         self.assertEqual(self.user.city, 'Strasbourg')
         self.assertEqual(self.user.secondary_instruments_list(), ['alto', 'piano'])
         self.assertEqual(self.user.musical_level, User.ADVANCED)
@@ -247,8 +237,6 @@ class ProfilePageTests(TestCase):
 
 
 class ThemeTests(TestCase):
-    """Étape 9 : le bouton de thème enregistre le choix en AJAX."""
-
     def setUp(self):
         self.user = User.objects.create_user(email='lea@example.com', username='lea', password='x')
 

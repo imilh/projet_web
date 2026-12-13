@@ -13,7 +13,6 @@
         {# novalidate : on laisse le serveur faire toutes les vérifications, #}
         {# pour que les messages d'erreur soient toujours ceux de Django.   #}
         <form method="post" novalidate>
-            {# Jeton CSRF : prouve que le formulaire vient bien de notre site #}
             {% csrf_token %}
             <div class="row gx-3">
                 <div class="col-md-6">{% include "_form_field.html" with field=form.username %}</div>

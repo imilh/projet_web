@@ -11,11 +11,6 @@
 
 /* ---------- 1. Couleurs et thèmes ----------------------------------- */
 
-/* Une variable CSS (--nom) se définit une fois et s'utilise partout avec
-   var(--nom). Changer de thème revient à changer la valeur des variables :
-   Bootstrap passe de l'un à l'autre grâce à l'attribut data-bs-theme
-   posé sur la balise <html>. Nos variables commencent par --echo-,
-   celles de Bootstrap par --bs-. */
 
 :root,
 [data-bs-theme="light"] {

@@ -1,4 +1,3 @@
-"""URL de l'application orchestras (toutes commencent par /orchestras/)."""
 from django.urls import path
 
 from . import views

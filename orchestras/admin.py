@@ -1,4 +1,3 @@
-"""Affichage des orchestres dans l'interface /admin/."""
 from django.contrib import admin
 
 from .models import Favorite, JoinRequest, Orchestra, OrchestraMember

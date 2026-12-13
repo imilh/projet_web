@@ -5,7 +5,7 @@ avec "python manage.py migrate" puis "python manage.py seed" et obtient
 exactement les mêmes données.
 
 Tous les comptes de test ont le mot de passe TEST_PASSWORD ci-dessous.
-Ce sont de fausses données, à ne jamais utiliser sur le vrai site.
+Ce sont de fausses données.
 """
 from datetime import timedelta
 
@@ -129,7 +129,6 @@ class Command(BaseCommand):
             password=TEST_PASSWORD, city='Mulhouse',
             main_instrument='piano')
 
-        # Musiciens. create_user hache le mot de passe automatiquement.
         users = {}
         for username, city, main, secondary, level, bio in TEST_USERS:
             users[username] = User.objects.create_user(

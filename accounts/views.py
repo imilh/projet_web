@@ -1,11 +1,3 @@
-"""Vues des comptes : inscription, connexion, déconnexion, profil,
-paramètres.
-
-Rappel sur les sessions : après login(), Django enregistre l'id de
-l'utilisateur dans la table django_session et envoie au navigateur un
-cookie "sessionid". À chaque requête suivante, le navigateur renvoie ce
-cookie et Django remplit automatiquement request.user.
-"""
 from django.contrib import messages
 from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
@@ -34,15 +26,6 @@ def get_next_url(request):
 
 
 def register(request):
-    """Page d'inscription.
-
-    Schéma classique d'une vue avec formulaire :
-      - GET  : on affiche le formulaire vide ;
-      - POST : on le remplit avec request.POST et on le valide.
-        Valide   -> on enregistre puis on REDIRIGE (pour qu'un F5
-                    ne renvoie pas le formulaire une 2e fois) ;
-        Invalide -> on réaffiche le formulaire avec les erreurs.
-    """
     if request.user.is_authenticated:
         return redirect('dashboard')
 
@@ -71,7 +54,7 @@ def login_view(request):
     if request.method == 'POST':
         form = LoginForm(request, data=request.POST)
         if form.is_valid():
-            login(request, form.user)  # crée la session
+            login(request, form.user)
             messages.success(request, f'Bonjour {form.user.username} !')
             return redirect(get_next_url(request))
     else:
@@ -91,20 +74,17 @@ def logout_view(request):
     simple lien, une image piégée sur un autre site pourrait déconnecter
     l'utilisateur à son insu.
     """
-    logout(request)  # supprime la session
+    logout(request)
     messages.info(request, 'Vous êtes déconnecté. À bientôt !')
     return redirect('home')
 
 
-# @login_required : si personne n'est connecté, Django redirige vers
-# settings.LOGIN_URL (la page de connexion) au lieu d'exécuter la vue.
 @login_required
 def profile(request, user_id):
     """Profil public d'un musicien.
 
     La variable s'appelle musician et pas user : dans les templates,
     « user » désigne déjà l'utilisateur connecté.
-    get_object_or_404 renvoie une page 404 si l'id n'existe pas.
     """
     musician = get_object_or_404(User, id=user_id)
     memberships = musician.memberships.select_related('orchestra')
@@ -138,7 +118,6 @@ def account_settings(request):
         action = request.POST.get('action')
 
         if action == 'profile':
-            # request.FILES contient les fichiers envoyés (la photo)
             profile_form = ProfileForm(request.POST, request.FILES,
                                        instance=User.objects.get(id=user.id))
             if profile_form.is_valid():
@@ -196,6 +175,5 @@ def set_theme(request):
     if theme not in (User.LIGHT, User.DARK):
         return JsonResponse({'error': 'Thème inconnu.'}, status=400)
     request.user.theme = theme
-    # update_fields : on n'écrit que la colonne theme dans la requête SQL
     request.user.save(update_fields=['theme'])
     return JsonResponse({'theme': theme})

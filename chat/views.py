@@ -1,6 +1,6 @@
 """Vues du chat : un salon par orchestre, réservé à ses membres.
 
-Fonctionnement (polling AJAX, voir CONCEPTION.md §2.1 et §7.3) :
+Fonctionnement (polling AJAX) :
   1. room          : affiche la page du salon ;
   2. get_messages  : chat.js l'appelle toutes les 2 secondes et reçoit en
                      JSON les messages plus récents que le dernier affiché ;
@@ -116,7 +116,6 @@ def send_message(request, orchestra_id):
 
     message = Message.objects.create(
         user=request.user, orchestra=orchestra, content=content)
-    # Code 201 = « créé »
     return JsonResponse(
         {'message': message.to_dict(request.user, orchestra.is_admin(request.user))},
         status=201)

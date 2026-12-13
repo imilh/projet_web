@@ -1,19 +1,9 @@
-"""Modèle des utilisateurs (table users).
-
-On hérite de AbstractUser, le modèle utilisateur de Django. On récupère
-ainsi gratuitement : username, password (haché), date_joined, is_staff,
-is_superuser... et tous les outils de connexion. On ajoute seulement nos
-champs « musicien ».
-"""
 from django.contrib.auth.models import AbstractUser
 from django.core.validators import FileExtensionValidator
 from django.db import models
 
 
 class User(AbstractUser):
-    """Un musicien inscrit sur le site."""
-
-    # Valeurs possibles du niveau : (valeur en base, texte affiché)
     BEGINNER = 'beginner'
     INTERMEDIATE = 'intermediate'
     ADVANCED = 'advanced'
@@ -50,15 +40,12 @@ class User(AbstractUser):
         validators=[FileExtensionValidator(['jpg', 'jpeg', 'png', 'gif', 'webp'])])
     theme = models.CharField(
         'thème', max_length=10, choices=THEME_CHOICES, default=LIGHT)
-    # created_at : on utilise date_joined, déjà fourni par AbstractUser.
 
-    # On se connecte avec l'email au lieu du pseudo.
     USERNAME_FIELD = 'email'
-    # Champs demandés en plus par "python manage.py createsuperuser"
     REQUIRED_FIELDS = ['username']
 
     class Meta:
-        db_table = 'users'  # même nom de table que dans CONCEPTION.md
+        db_table = 'users'
         verbose_name = 'utilisateur'
 
     def __str__(self):

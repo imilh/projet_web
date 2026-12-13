@@ -3,7 +3,7 @@
  *
  * Toutes les 2 secondes, on demande au serveur les messages plus récents
  * que le dernier affiché (get_messages). Les WebSockets demanderaient des
- * librairies interdites dans ce projet (voir CONCEPTION.md §2.1).
+ * librairies interdites dans ce projet.
  */
 $(function () {
   const POLL_DELAY = 2000; // millisecondes entre deux mises à jour

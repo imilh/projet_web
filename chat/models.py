@@ -1,4 +1,3 @@
-"""Modèle des messages du chat (table messages)."""
 from django.conf import settings
 from django.db import models
 from django.urls import reverse
@@ -14,7 +13,7 @@ class Message(models.Model):
     simplement tous les messages qui ont cet orchestra_id.
     """
 
-    MAX_LENGTH = 1000  # longueur maximale d'un message
+    MAX_LENGTH = 1000
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE,

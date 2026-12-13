@@ -1,7 +1,3 @@
-"""Tests de la gestion des orchestres.
-
-Lancer :  python manage.py test orchestras
-"""
 from django.test import TestCase
 from django.urls import reverse
 
@@ -12,7 +8,6 @@ from .models import Favorite, JoinRequest, Orchestra, OrchestraMember
 
 
 def create_orchestra(admin, **fields):
-    """Crée un orchestre et son administrateur (pour préparer les tests)."""
     data = {'name': 'Jazz Band', 'description': 'Un groupe', 'city': 'Mulhouse',
             'musical_style': 'jazz', 'wanted_instruments': 'piano, contrebasse',
             'recruitment_open': True}
@@ -35,7 +30,6 @@ class OrchestraTestCase(TestCase):
         OrchestraMember.objects.create(user=self.member, orchestra=self.orchestra)
 
     def url(self, name, *args):
-        """Adresse d'une vue de l'orchestre de test."""
         return reverse(f'orchestras:{name}', args=[self.orchestra.id, *args])
 
 
@@ -209,8 +203,6 @@ class JoinRequestTests(OrchestraTestCase):
 
 
 class FavoriteTests(OrchestraTestCase):
-    """Étape 9 : ajouter / retirer un favori, page des favoris."""
-
     AJAX = {'HTTP_X_REQUESTED_WITH': 'XMLHttpRequest'}  # en-tête envoyé par jQuery
 
     def test_toggle_with_ajax(self):
@@ -251,8 +243,6 @@ class FavoriteTests(OrchestraTestCase):
 
 
 class DashboardTests(OrchestraTestCase):
-    """Étape 9 : tableau de bord et notifications."""
-
     def test_dashboard_requires_login(self):
         self.assertEqual(self.client.get(reverse('dashboard')).status_code, 302)
 
@@ -290,7 +280,7 @@ class DashboardTests(OrchestraTestCase):
 
 
 class CityAutocompleteTests(OrchestraTestCase):
-    """Étape 9 : le champ ville est marqué pour l'autocomplétion (main.js)."""
+    """Le champ ville est marqué pour l'autocomplétion (main.js)."""
 
     def test_city_fields_have_autocomplete_attribute(self):
         self.client.force_login(self.admin)

@@ -8,7 +8,6 @@
 
 <div class="row g-4">
     <div class="col-lg-6">
-        {# ===== Demandes d'adhésion ===== #}
         <section class="card mb-4" aria-labelledby="requests-title">
             <div class="card-body">
                 <h2 id="requests-title" class="section-title">Demandes en attente ({{ pending_requests|length }})</h2>
@@ -35,7 +34,6 @@
             </div>
         </section>
 
-        {# ===== Membres ===== #}
         <section class="card mb-4" aria-labelledby="members-title">
             <div class="card-body">
                 <h2 id="members-title" class="section-title">Membres ({{ members|length }})</h2>
@@ -60,7 +58,6 @@
     </div>
 
     <div class="col-lg-6">
-        {# ===== Informations modifiables ===== #}
         <section class="card mb-4" aria-labelledby="info-title">
             <div class="card-body">
                 <h2 id="info-title" class="section-title">Informations de l'orchestre</h2>
@@ -84,7 +81,6 @@
     </div>
 </div>
 
-{# ===== Fenêtre de confirmation de suppression ===== #}
 <div class="modal fade" id="delete-modal" tabindex="-1" aria-labelledby="delete-modal-title" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <form method="post" action="{% url 'orchestras:delete' orchestra.id %}" class="modal-content">

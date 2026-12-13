@@ -4,7 +4,6 @@
 
 {% block content %}
 <div class="row g-4">
-    {# Colonne de gauche : identité #}
     <div class="col-lg-4">
         <div class="card text-center">
             <div class="card-body p-4">
@@ -22,7 +21,6 @@
         </div>
     </div>
 
-    {# Colonne de droite : informations musicales et orchestres #}
     <div class="col-lg-8">
         <div class="card mb-4">
             <div class="card-body">
@@ -42,7 +40,6 @@
         <div class="card mb-4">
             <div class="card-body">
                 <h2 class="section-title">À propos</h2>
-                {# linebreaksbr : garde les retours à la ligne de la description #}
                 <p class="mb-0">{{ musician.biography|default:"Pas encore de description."|linebreaksbr }}</p>
             </div>
         </div>

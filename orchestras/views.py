@@ -25,9 +25,7 @@ from .forms import OrchestraForm
 from .models import Favorite, JoinRequest, Orchestra, OrchestraMember
 
 
-# ---------------------------------------------------------------------
 # Fonctions utilitaires
-# ---------------------------------------------------------------------
 
 def get_orchestra_as_admin(request, orchestra_id):
     """Renvoie l'orchestre si l'utilisateur connecté en est l'administrateur.
@@ -55,9 +53,7 @@ def read_filters(request):
 def filter_orchestras(filters):
     """Renvoie les orchestres qui correspondent aux filtres.
 
-    Chaque .filter() ajoute une condition WHERE à la requête SQL ; l'ORM
-    la rend paramétrée (pas d'injection SQL possible).
-    __icontains : « contient », sans tenir compte des majuscules.
+    L'ORM génère des requêtes paramétrées : pas d'injection SQL possible.
     """
     orchestras = Orchestra.objects.all()
     if filters['city']:
@@ -81,9 +77,7 @@ def is_ajax(request):
     return request.headers.get('x-requested-with') == 'XMLHttpRequest'
 
 
-# ---------------------------------------------------------------------
 # Pages
-# ---------------------------------------------------------------------
 
 @login_required
 def discover(request):
@@ -118,9 +112,7 @@ def discover(request):
 
 @login_required
 def detail(request, orchestra_id):
-    """Page de détail d'un orchestre : informations, membres, actions."""
     orchestra = get_object_or_404(Orchestra, id=orchestra_id)
-    # select_related('user') charge les utilisateurs dans la même requête SQL.
     # Tri par rôle : 'admin' < 'member' dans l'ordre alphabétique.
     members = orchestra.members.select_related('user').order_by('role', 'joined_at')
     # La demande de l'utilisateur pour cet orchestre, s'il en a une
@@ -168,7 +160,7 @@ def manage(request, orchestra_id):
 
     if request.method == 'POST':
         # Copie fraîche : un formulaire invalide modifierait sinon l'objet
-        # affiché dans le titre de la page (même piège qu'à l'étape 6).
+        # affiché dans le titre de la page.
         form = OrchestraForm(request.POST,
                              instance=Orchestra.objects.get(id=orchestra.id))
         if form.is_valid():
@@ -187,9 +179,7 @@ def manage(request, orchestra_id):
     })
 
 
-# ---------------------------------------------------------------------
 # Actions de l'administrateur
-# ---------------------------------------------------------------------
 
 @login_required
 @require_POST
@@ -241,9 +231,7 @@ def remove_member(request, orchestra_id, member_id):
     return redirect('orchestras:manage', orchestra.id)
 
 
-# ---------------------------------------------------------------------
 # Actions des musiciens
-# ---------------------------------------------------------------------
 
 @login_required
 @require_POST
@@ -314,13 +302,10 @@ def toggle_favorite(request, orchestra_id):
     return redirect('orchestras:detail', orchestra.id)
 
 
-# ---------------------------------------------------------------------
 # Favoris et tableau de bord
-# ---------------------------------------------------------------------
 
 @login_required
 def favorites(request):
-    """Page des orchestres favoris de l'utilisateur connecté."""
     # On part de request.user : impossible de voir les favoris d'un autre.
     user_favorites = request.user.favorites.select_related('orchestra')
     return render(request, 'orchestras/favorites.html',
@@ -377,14 +362,12 @@ def build_notifications(user, limit=8):
             'date': message.created_at,
         })
 
-    # .sort(key=...) : trie selon la date ; reverse=True : récentes d'abord
     notifications.sort(key=lambda notification: notification['date'], reverse=True)
     return notifications[:limit]
 
 
 @login_required
 def dashboard(request):
-    """Tableau de bord personnel : orchestres, demandes, notifications."""
     user = request.user
     return render(request, 'orchestras/dashboard.html', {
         'memberships': user.memberships.select_related('orchestra').order_by('-joined_at'),

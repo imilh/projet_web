@@ -1,8 +1,5 @@
-"""Tests de sécurité transversaux (étape 10) : on fait le tour de TOUTES
-les adresses du site pour vérifier les droits d'accès.
-
-Lancer :  python manage.py test echo
-"""
+"""Tests de sécurité : on fait le tour de TOUTES les adresses du site
+pour vérifier les droits d'accès."""
 from django.test import TestCase
 from django.urls import reverse
 
@@ -71,7 +68,6 @@ class SiteAccessTests(TestCase):
     def test_anonymous_is_sent_to_login_everywhere(self):
         login_url = reverse('accounts:login')
         for url in self.private_pages:
-            # subTest : si une adresse échoue, le test indique laquelle
             with self.subTest(url=url):
                 response = self.client.get(url)
                 self.assertEqual(response.status_code, 302)

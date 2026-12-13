@@ -1,9 +1,3 @@
-"""Formulaires de l'application accounts.
-
-Un formulaire Django décrit les champs attendus, génère le HTML des champs
-et surtout VÉRIFIE côté serveur les données envoyées : form.is_valid()
-renvoie False et remplit form.errors si quelque chose ne va pas.
-"""
 from django import forms
 from django.contrib.auth import authenticate
 from django.contrib.auth.forms import PasswordChangeForm
@@ -12,7 +6,6 @@ from django.core.files.storage import default_storage
 
 from .models import User
 
-# Textes communs à l'inscription et à la modification du profil
 USER_LABELS = {'username': 'Pseudonyme'}
 USER_HELP_TEXTS = {'username': 'Lettres, chiffres et @ . + - _ uniquement.'}
 USER_ERROR_MESSAGES = {
@@ -20,7 +13,6 @@ USER_ERROR_MESSAGES = {
     'email': {'unique': 'Cette adresse email est déjà utilisée.'},
 }
 
-# Taille maximale d'une photo de profil : 2 Mo
 MAX_PICTURE_SIZE = 2 * 1024 * 1024
 
 
@@ -53,12 +45,6 @@ def add_bootstrap_classes(form):
 
 
 class RegisterForm(forms.ModelForm):
-    """Formulaire d'inscription.
-
-    ModelForm : les champs, leurs types et leurs règles (obligatoire,
-    longueur max, email unique...) sont déduits du modèle User.
-    """
-
     # Le mot de passe est déclaré à part : on ne veut surtout pas le
     # recopier tel quel dans user.password (il doit être haché).
     password = forms.CharField(
@@ -71,7 +57,6 @@ class RegisterForm(forms.ModelForm):
         fields = ['username', 'email', 'city', 'main_instrument', 'musical_level']
         labels = USER_LABELS
         help_texts = USER_HELP_TEXTS
-        # Messages d'erreur plus clairs que ceux de Django par défaut
         error_messages = USER_ERROR_MESSAGES
         widgets = {'city': city_widget()}
 
@@ -80,11 +65,8 @@ class RegisterForm(forms.ModelForm):
         add_bootstrap_classes(self)
 
     def clean_email(self):
-        """Une méthode clean_<champ> vérifie ou transforme un champ.
-
-        On met l'email en minuscules : « Lea@Mail.fr » et « lea@mail.fr »
-        désignent la même personne.
-        """
+        """Met l'email en minuscules : « Lea@Mail.fr » et « lea@mail.fr »
+        désignent la même personne."""
         return self.cleaned_data['email'].lower()
 
     def clean_password(self):
@@ -98,26 +80,18 @@ class RegisterForm(forms.ModelForm):
         password = self.cleaned_data['password']
         candidate = User(username=self.cleaned_data.get('username', ''),
                          email=self.cleaned_data.get('email', ''))
-        # Lève une ValidationError (affichée sous le champ) si refusé
         validate_password(password, user=candidate)
         return password
 
     def save(self, commit=True):
-        """Crée l'utilisateur avec un mot de passe haché."""
-        user = super().save(commit=False)  # objet créé mais pas enregistré
-        user.set_password(self.cleaned_data['password'])  # hachage PBKDF2
+        user = super().save(commit=False)
+        user.set_password(self.cleaned_data['password'])
         if commit:
             user.save()
         return user
 
 
 class LoginForm(forms.Form):
-    """Formulaire de connexion par email et mot de passe.
-
-    forms.Form (et pas ModelForm) : on ne crée rien en base, on vérifie
-    seulement des identifiants.
-    """
-
     email = forms.EmailField(
         label='Adresse email',
         widget=forms.EmailInput(attrs={'autocomplete': 'email'}))
@@ -134,8 +108,6 @@ class LoginForm(forms.Form):
     def clean(self):
         """Vérifie le couple email / mot de passe.
 
-        authenticate() cherche l'utilisateur et compare le mot de passe
-        avec le hash enregistré. Il renvoie None si ça ne correspond pas.
         Le message ne dit pas lequel des deux est faux : on ne révèle pas
         quels emails sont inscrits.
         """
@@ -152,8 +124,6 @@ class LoginForm(forms.Form):
 
 
 class ProfileForm(forms.ModelForm):
-    """Modification du profil musical depuis la page des paramètres."""
-
     # Case à cocher en plus des champs du modèle (pas enregistrée en base)
     remove_picture = forms.BooleanField(
         label='Supprimer ma photo de profil', required=False)
@@ -174,7 +144,6 @@ class ProfileForm(forms.ModelForm):
             'city': city_widget(),
             'biography': forms.Textarea(attrs={'rows': 4}),
             # FileInput simple : la suppression passe par la case remove_picture.
-            # accept="image/*" : le sélecteur de fichiers propose des images.
             'profile_picture': forms.FileInput(attrs={'accept': 'image/*'}),
         }
 
@@ -225,8 +194,6 @@ class PasswordForm(PasswordChangeForm):
 
 
 class ThemeForm(forms.ModelForm):
-    """Choix du thème clair ou sombre (enregistré dans users.theme)."""
-
     class Meta:
         model = User
         fields = ['theme']
@@ -254,7 +221,6 @@ class DeleteAccountForm(forms.Form):
 
     def clean_password(self):
         password = self.cleaned_data['password']
-        # check_password compare avec le hash enregistré en base
         if not self.user.check_password(password):
             raise forms.ValidationError('Mot de passe incorrect.')
         return password

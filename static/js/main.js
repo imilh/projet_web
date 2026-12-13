@@ -77,7 +77,6 @@ function setupCityAutocomplete(index, input) {
   });
 }
 
-// $(function () { ... }) : ce code s'exécute quand la page est chargée.
 $(function () {
   const $html = $('html');
   updateThemeButton($html.attr('data-bs-theme'));
