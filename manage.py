@@ -4,6 +4,7 @@ import sys
 
 
 def main():
+    """Lance une commande Django (runserver, migrate, test...)."""
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'echo.settings')
     try:
         from django.core.management import execute_from_command_line

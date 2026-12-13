@@ -35,6 +35,7 @@ class Orchestra(models.Model):
         ordering = ['-created_at']  # les plus récents d'abord
 
     def __str__(self):
+        """Nom affiché dans l'admin : le nom de l'orchestre."""
         return self.name
 
     def wanted_instruments_list(self):
@@ -60,11 +61,13 @@ class Orchestra(models.Model):
             user=user, role=OrchestraMember.ADMIN).exists()
 
     def is_favorite_of(self, user):
+        """True si user a mis cet orchestre dans ses favoris."""
         if not user.is_authenticated:
             return False
         return self.favorited_by.filter(user=user).exists()
 
     def pending_requests_count(self):
+        """Nombre de demandes d'adhésion en attente."""
         return self.join_requests.filter(status=JoinRequest.PENDING).count()
 
 
@@ -96,6 +99,7 @@ class OrchestraMember(models.Model):
         ]
 
     def __str__(self):
+        """Texte affiché dans l'admin : musicien, orchestre et rôle."""
         return f'{self.user} dans {self.orchestra} ({self.role})'
 
 
@@ -129,6 +133,7 @@ class JoinRequest(models.Model):
         ]
 
     def __str__(self):
+        """Texte affiché dans l'admin : musicien, orchestre et statut."""
         return f'{self.user} -> {self.orchestra} ({self.status})'
 
     def accept(self):
@@ -146,6 +151,7 @@ class JoinRequest(models.Model):
                 defaults={'role': OrchestraMember.MEMBER})
 
     def refuse(self):
+        """Passe la demande à l'état « refusée »."""
         self.status = self.REFUSED
         self.save()
 
@@ -165,4 +171,5 @@ class Favorite(models.Model):
         ]
 
     def __str__(self):
+        """Texte affiché dans l'admin : musicien et orchestre favori."""
         return f'{self.user} aime {self.orchestra}'

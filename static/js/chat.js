@@ -29,6 +29,7 @@ $(function () {
     return box.scrollHeight - box.scrollTop - box.clientHeight < 80;
   }
 
+  /** Fait défiler la conversation jusqu'au dernier message. */
   function scrollToBottom() {
     $chatBox.scrollTop($chatBox[0].scrollHeight);
   }
@@ -83,6 +84,7 @@ $(function () {
     });
   }
 
+  /** Affiche « Aucun message » quand le salon est vide. */
   function showEmptyMessage() {
     if (displayedIds.size === 0 && $('#chat-empty').length === 0) {
       $chatBox.append($('<p id="chat-empty" class="text-body-secondary text-center my-auto">')

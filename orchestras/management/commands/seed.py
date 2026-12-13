@@ -119,6 +119,7 @@ class Command(BaseCommand):
     # transaction.atomic : tout est enregistré, ou rien du tout en cas d'erreur
     @transaction.atomic
     def handle(self, *args, **options):
+        """Crée les données de test, sauf si elles existent déjà."""
         if User.objects.filter(email='admin@example.com').exists():
             self.stdout.write('Les données de test sont déjà présentes.')
             return

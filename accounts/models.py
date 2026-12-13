@@ -49,6 +49,7 @@ class User(AbstractUser):
         verbose_name = 'utilisateur'
 
     def __str__(self):
+        """Nom affiché dans l'admin : le pseudonyme."""
         return self.username
 
     def secondary_instruments_list(self):

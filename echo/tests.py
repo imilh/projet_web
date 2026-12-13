@@ -11,6 +11,7 @@ from orchestras.models import JoinRequest, Orchestra, OrchestraMember
 class SiteAccessTests(TestCase):
 
     def setUp(self):
+        """Crée l'orchestre de test, ses utilisateurs et les listes d'adresses à vérifier."""
         self.admin = User.objects.create_user(email='admin@ex.com', username='chef', password='x')
         self.member = User.objects.create_user(email='membre@ex.com', username='membre', password='x')
         self.visitor = User.objects.create_user(email='visiteur@ex.com', username='visiteur', password='x')
@@ -61,11 +62,13 @@ class SiteAccessTests(TestCase):
         ]
 
     def test_public_pages(self):
+        """Les pages publiques s'ouvrent sans connexion."""
         for url in (reverse('home'), reverse('accounts:login'), reverse('accounts:register')):
             with self.subTest(url=url):
                 self.assertEqual(self.client.get(url).status_code, 200)
 
     def test_anonymous_is_sent_to_login_everywhere(self):
+        """Un visiteur non connecté est renvoyé vers la connexion sur chaque page privée."""
         login_url = reverse('accounts:login')
         for url in self.private_pages:
             with self.subTest(url=url):
@@ -74,12 +77,14 @@ class SiteAccessTests(TestCase):
                 self.assertTrue(response.url.startswith(login_url))
 
     def test_actions_refuse_get(self):
+        """Les actions refusent le GET (erreur 405)."""
         self.client.force_login(self.admin)
         for url in self.post_actions:
             with self.subTest(url=url):
                 self.assertEqual(self.client.get(url).status_code, 405)
 
     def test_admin_actions_forbidden_for_member(self):
+        """Un simple membre reçoit 403 sur toutes les actions de l'administrateur."""
         self.client.force_login(self.member)
         self.assertEqual(self.client.get(reverse('orchestras:manage', args=[self.orchestra.id])).status_code, 403)
         for url, data in self.admin_actions:
@@ -95,6 +100,7 @@ class SiteAccessTests(TestCase):
         self.assertTrue(OrchestraMember.objects.filter(id=self.membership.id).exists())
 
     def test_post_without_csrf_token_is_refused(self):
+        """Un POST sans jeton CSRF est refusé."""
         # Le client de test ignore le CSRF par défaut : on l'active ici
         self.client = self.client_class(enforce_csrf_checks=True)
         self.client.force_login(self.admin)
@@ -103,6 +109,7 @@ class SiteAccessTests(TestCase):
         self.assertTrue(Orchestra.objects.filter(id=self.orchestra.id).exists())
 
     def test_custom_error_pages(self):
+        """Les pages d'erreur 404 et 403 du site sont utilisées."""
         # Pendant les tests, DEBUG vaut False : on voit les vraies pages d'erreur
         self.client.force_login(self.visitor)
         response = self.client.get('/cette-page-n-existe-pas/')

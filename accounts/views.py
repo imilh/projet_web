@@ -26,6 +26,7 @@ def get_next_url(request):
 
 
 def register(request):
+    """Page d'inscription : crée le compte puis connecte le musicien."""
     if request.user.is_authenticated:
         return redirect('dashboard')
 

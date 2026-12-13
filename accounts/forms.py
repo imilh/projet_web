@@ -61,6 +61,7 @@ class RegisterForm(forms.ModelForm):
         widgets = {'city': city_widget()}
 
     def __init__(self, *args, **kwargs):
+        """Ajoute les classes Bootstrap aux champs."""
         super().__init__(*args, **kwargs)
         add_bootstrap_classes(self)
 
@@ -84,6 +85,7 @@ class RegisterForm(forms.ModelForm):
         return password
 
     def save(self, commit=True):
+        """Crée l'utilisateur avec son mot de passe haché."""
         user = super().save(commit=False)
         user.set_password(self.cleaned_data['password'])
         if commit:
@@ -100,6 +102,7 @@ class LoginForm(forms.Form):
         widget=forms.PasswordInput(attrs={'autocomplete': 'current-password'}))
 
     def __init__(self, request, *args, **kwargs):
+        """Garde la requête, dont authenticate() a besoin."""
         self.request = request
         self.user = None  # rempli par clean() si les identifiants sont bons
         super().__init__(*args, **kwargs)
@@ -148,6 +151,7 @@ class ProfileForm(forms.ModelForm):
         }
 
     def __init__(self, *args, **kwargs):
+        """Ajoute les classes Bootstrap et retient l'ancienne photo."""
         super().__init__(*args, **kwargs)
         add_bootstrap_classes(self)
         # On retient le nom de l'ancienne photo pour pouvoir effacer le
@@ -155,6 +159,7 @@ class ProfileForm(forms.ModelForm):
         self.old_picture_name = self.instance.profile_picture.name
 
     def clean_email(self):
+        """Met l'email en minuscules, comme à l'inscription."""
         return self.cleaned_data['email'].lower()
 
     def clean_profile_picture(self):
@@ -166,6 +171,7 @@ class ProfileForm(forms.ModelForm):
         return picture
 
     def save(self, commit=True):
+        """Enregistre le profil et efface l'ancienne photo si elle a changé."""
         user = super().save(commit=False)
         if self.cleaned_data['remove_picture']:
             # Chaîne vide = pas de photo (la colonne n'accepte pas NULL)
@@ -186,6 +192,7 @@ class PasswordForm(PasswordChangeForm):
     """
 
     def __init__(self, *args, **kwargs):
+        """Ajoute les classes Bootstrap et simplifie le texte d'aide."""
         super().__init__(*args, **kwargs)
         add_bootstrap_classes(self)
         # Django met ici une liste HTML : on la remplace par une phrase simple
@@ -199,6 +206,7 @@ class ThemeForm(forms.ModelForm):
         fields = ['theme']
 
     def __init__(self, *args, **kwargs):
+        """Ajoute les classes Bootstrap aux champs."""
         super().__init__(*args, **kwargs)
         add_bootstrap_classes(self)
 
@@ -215,11 +223,13 @@ class DeleteAccountForm(forms.Form):
         widget=forms.PasswordInput(attrs={'autocomplete': 'current-password'}))
 
     def __init__(self, user, *args, **kwargs):
+        """Garde l'utilisateur dont il faut vérifier le mot de passe."""
         self.user = user
         super().__init__(*args, **kwargs)
         add_bootstrap_classes(self)
 
     def clean_password(self):
+        """Refuse la suppression si le mot de passe est faux."""
         password = self.cleaned_data['password']
         if not self.user.check_password(password):
             raise forms.ValidationError('Mot de passe incorrect.')

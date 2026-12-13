@@ -41,6 +41,7 @@ function updateThemeButton(theme) {
  */
 const CITY_API_URL = 'https://geo.api.gouv.fr/communes';
 
+/** Branche l'autocomplétion sur un champ ville (index sert à nommer sa datalist). */
 function setupCityAutocomplete(index, input) {
   const $input = $(input);
   const listId = 'city-suggestions-' + index;
@@ -77,6 +78,7 @@ function setupCityAutocomplete(index, input) {
   });
 }
 
+// Gestionnaires d'événements, branchés une fois la page chargée.
 $(function () {
   const $html = $('html');
   updateThemeButton($html.attr('data-bs-theme'));

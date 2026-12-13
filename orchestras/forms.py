@@ -35,8 +35,10 @@ class OrchestraForm(forms.ModelForm):
         }
 
     def __init__(self, *args, **kwargs):
+        """Ajoute les classes Bootstrap aux champs."""
         super().__init__(*args, **kwargs)
         add_bootstrap_classes(self)
 
     def clean_wanted_instruments(self):
+        """Nettoie la liste des instruments recherchés."""
         return normalize_instruments(self.cleaned_data['wanted_instruments'])

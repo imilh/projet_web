@@ -112,6 +112,7 @@ def discover(request):
 
 @login_required
 def detail(request, orchestra_id):
+    """Page d'un orchestre : informations, membres et boutons d'action."""
     orchestra = get_object_or_404(Orchestra, id=orchestra_id)
     # Tri par rôle : 'admin' < 'member' dans l'ordre alphabétique.
     members = orchestra.members.select_related('user').order_by('role', 'joined_at')
@@ -306,6 +307,7 @@ def toggle_favorite(request, orchestra_id):
 
 @login_required
 def favorites(request):
+    """Page des orchestres favoris de l'utilisateur connecté."""
     # On part de request.user : impossible de voir les favoris d'un autre.
     user_favorites = request.user.favorites.select_related('orchestra')
     return render(request, 'orchestras/favorites.html',
@@ -368,6 +370,7 @@ def build_notifications(user, limit=8):
 
 @login_required
 def dashboard(request):
+    """Tableau de bord : orchestres, demandes et notifications."""
     user = request.user
     return render(request, 'orchestras/dashboard.html', {
         'memberships': user.memberships.select_related('orchestra').order_by('-joined_at'),

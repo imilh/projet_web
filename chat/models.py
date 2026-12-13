@@ -29,6 +29,7 @@ class Message(models.Model):
         ordering = ['created_at', 'id']
 
     def __str__(self):
+        """Texte affiché dans l'admin : auteur et début du message."""
         return f'{self.user} : {self.content[:30]}'
 
     def to_dict(self, viewer, can_moderate):
